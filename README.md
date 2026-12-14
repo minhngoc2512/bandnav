@@ -15,26 +15,12 @@ mũi tên, khoảng cách tới chỗ rẽ, tên đường, thời gian/quãng �
 - Rung 1/2/3 nhịp khi còn 200/100/50 m tới chỗ rẽ (chỉnh được), nhịp ngắn hoặc dài.
 - Tuỳ chỉnh cỡ mũi tên và chữ, màu nhấn, ẩn/hiện từng dòng, giữ màn hình vòng sáng; có xem trước.
 - Tự đóng app trên vòng khi tắt chỉ đường.
-- Trình hướng dẫn thiết lập: ghép đôi Navigator với Gỡ lỗi không dây của điện thoại (không cần cài thêm app) thì tự làm phần
-  lớn các bước; không ghép đôi thì hướng dẫn làm tay.
-
-## Cách hoạt động
-
-```
-Google Maps ──thông báo chỉ đường──▶ Navigator (Android)
-                                       │ đọc hướng rẽ, khoảng cách, tên đường, giờ đến
-                                       │ Intent API (SEND_WATCH_APP_MESSAGE)
-                                       ▼
-                                   Gadgetbridge ──Bluetooth──▶ app "Chỉ đường" trên Band 10
-```
-
-Gadgetbridge bản hiện tại chưa chuyển được tin tới app **đang mở** trên vòng, nên Navigator cần một bản Gadgetbridge có
-bản vá. Bản đã vá được phát hành ở trang [Releases](https://github.com/minhngoc2512/bandnav/releases); mã nguồn bản vá
-nằm trong [`gb-patch/`](gb-patch).
+- Trình hướng dẫn thiết lập từng bước, tự làm hộ phần lớn các bước.
 
 ## Cài đặt
 
-**Cần:** điện thoại Android 8 trở lên, Xiaomi Smart Band 10 đã từng ghép với Mi Fitness (để lấy auth key), Google Maps.
+**Cần:** điện thoại Android 8 trở lên, Xiaomi Smart Band 10 đã từng ghép với Mi Fitness (để lấy auth key), Google Maps,
+và Gadgetbridge bản dành riêng cho Navigator (app tự tải và cài ở bước 2).
 
 1. Tải **Navigator** ở trang [Releases](https://github.com/minhngoc2512/bandnav/releases) (`BandNav-x.y.z.apk`) và cài.
    Không cần tắt Play Protect: Chrome báo "Tệp có thể gây hại" → **Vẫn tải xuống**; Play Protect báo "Nên quét ứng dụng"
@@ -55,9 +41,7 @@ nằm trong [`gb-patch/`](gb-patch).
 
 ### Thiết lập tự động (không cần Shizuku)
 
-Navigator cần quyền như adb để làm hộ các bước: đọc auth key, tắt Mi Fitness, cấp quyền, bật Tự khởi chạy, kiểm tra cấu hình
-Gadgetbridge. Trên **Android 11 trở lên**, Navigator tự lấy quyền này qua **Gỡ lỗi không dây** của chính điện thoại, không
-cần cài thêm app. Cần kết nối Wi-Fi (không cần Internet).
+Ghép đôi một lần để Navigator tự làm hộ các bước thiết lập. Cần **Android 11 trở lên** và kết nối Wi-Fi (không cần Internet).
 
 **Ghép đôi (làm một lần):**
 
@@ -73,18 +57,10 @@ cần cài thêm app. Cần kết nối Wi-Fi (không cần Internet).
 5. Thông báo đổi thành "Đã ghép đôi Navigator"; trong danh sách thiết bị đã ghép nối có `BandNav@<tên máy>`.
    Quay lại Navigator: khung Thiết lập tự động báo đã ghép đôi, các bước có nhãn **Tự động** có nút làm hộ.
 
-**Sau khi ghép đôi:** Navigator tự bật Gỡ lỗi không dây khi cần chạy lệnh rồi tắt lại sau 1 phút, nên bạn có thể tắt
-Gỡ lỗi USB và Gỡ lỗi không dây (nhiều app ngân hàng không chạy khi đang bật gỡ lỗi). Giữ **Tuỳ chọn nhà phát triển** bật
-và có Wi-Fi thì Navigator mới tự bật được. Khoá ghép đôi được tạo trên máy, lưu mã hoá bằng Android Keystore, không gửi đi
-đâu; nút **Huỷ ghép đôi** xoá khoá (để thu hồi cả phía điện thoại: Gỡ lỗi không dây → thiết bị "BandNav" → Quên).
+**Sau khi ghép đôi:** có thể tắt Gỡ lỗi USB và Gỡ lỗi không dây (nhiều app ngân hàng không chạy khi đang bật gỡ lỗi),
+nhưng giữ **Tuỳ chọn nhà phát triển** bật. Nút **Huỷ ghép đôi** gỡ ghép đôi bất cứ lúc nào.
 
-Khi đã có quyền, nút **"Tự làm các bước tự động được"** cấp trong một lần bấm: quyền đọc thông báo (không vướng "cài đặt bị
-hạn chế" của app cài từ file), Tự khởi chạy, chạy nền không hạn chế và quyền của Gadgetbridge (thông báo, điện thoại, danh
-bạ, SMS). Bước "Cấu hình Gadgetbridge" có nút **Kiểm tra** báo từng cài đặt còn thiếu. Vẫn phải tự làm: ghép vòng (nhập
-khoá trong Gadgetbridge), bật các cài đặt bên trong Gadgetbridge, xác nhận cài app lên vòng.
-
-**Dùng Shizuku thay thế** (Android 8–10, hoặc nếu đã dùng [Shizuku](https://shizuku.rikka.app/)): bấm "Hoặc dùng Shizuku"
-trong khung Thiết lập tự động để xem cách bật. Nếu Shizuku đang chạy, Navigator ưu tiên dùng nó.
+**Android 8–10:** dùng [Shizuku](https://shizuku.rikka.app/), bấm "Hoặc dùng Shizuku" trong khung Thiết lập tự động để xem cách bật.
 
 ### Khắc phục sự cố
 
@@ -98,10 +74,8 @@ trong khung Thiết lập tự động để xem cách bật. Nếu Shizuku đan
 - **Vòng mất kết nối với Gadgetbridge**: Navigator hiện cảnh báo (trong app và thông báo khi đang chỉ đường), tự nhờ
   Gadgetbridge kết nối lại, và có nút **Kết nối lại**. Việc này cần bật *Bluetooth Intent API* trong Gadgetbridge
   (Cài đặt → Tuỳ chọn cho nhà phát triển → Intent API). Hoặc mở Gadgetbridge và chạm vào vòng.
-- **Vòng ngừng cập nhật khi chuyển sang app khác** (bản trước 0.5.1): HyperOS đóng băng Navigator khi chạy nền. Từ 0.5.1
-  Navigator giữ một thông báo cố định "Navigator đang chạy" (có thể thu gọn) để không bị đóng băng.
 - **Vòng không hiện gì khi chỉ đường**: trên máy Xiaomi kiểm tra **Tự khởi chạy** của Navigator (Bảo mật → Tự khởi chạy, hoặc
-  bước "Cho phép Tự khởi chạy" trong app). Khi bị tắt, HyperOS không cho Navigator đọc thông báo của Maps dù đã cấp quyền.
+  bước "Cho phép Tự khởi chạy" trong app).
   Kiểm tra thêm *Allow messages to watch apps* trong Gadgetbridge và Gadgetbridge là bản đã vá.
 
 ## Thống kê sử dụng
