@@ -1,0 +1,238 @@
+--- XiaomiRpkService.orig.smali	2026-12-14 13:12:22.196308521 +0700
++++ XiaomiRpkService.patched.smali	2026-12-14 20:53:31.435014740 +0700
+@@ -21,6 +21,12 @@
+ 
+ .field public final shaMap:Ljava/util/HashMap;
+ 
++# BandNav patch: last CMD_RPK_LAUNCHED (20/6) received per rpk id
++.field public final bandnavLaunched:Ljava/util/HashMap;
++
++# BandNav patch: latest payload per rpk id, re-queued after a fallback send
++.field public final bandnavLast:Ljava/util/HashMap;
++
+ 
+ # direct methods
+ .method static constructor <clinit>()V
+@@ -112,6 +118,14 @@
+     .line 33
+     iput-object p1, p0, Lnodomain/freeyourgadget/gadgetbridge/service/devices/xiaomi/services/XiaomiRpkService;->shaMap:Ljava/util/HashMap;
+ 
++    new-instance p1, Ljava/util/HashMap;
++    invoke-direct {p1}, Ljava/util/HashMap;-><init>()V
++    iput-object p1, p0, Lnodomain/freeyourgadget/gadgetbridge/service/devices/xiaomi/services/XiaomiRpkService;->bandnavLaunched:Ljava/util/HashMap;
++
++    new-instance p1, Ljava/util/HashMap;
++    invoke-direct {p1}, Ljava/util/HashMap;-><init>()V
++    iput-object p1, p0, Lnodomain/freeyourgadget/gadgetbridge/service/devices/xiaomi/services/XiaomiRpkService;->bandnavLast:Ljava/util/HashMap;
++
+     .line 34
+     .line 35
+     return-void
+@@ -122,6 +136,8 @@
+ .method public final handleCommand(Lnodomain/freeyourgadget/gadgetbridge/proto/xiaomi/XiaomiProto$Command;)V
+     .locals 17
+ 
++    invoke-virtual/range {p0 .. p1}, Lnodomain/freeyourgadget/gadgetbridge/service/devices/xiaomi/services/XiaomiRpkService;->bandnavRecordLaunch(Lnodomain/freeyourgadget/gadgetbridge/proto/xiaomi/XiaomiProto$Command;)V
++
+     .line 1
+     move-object/from16 v0, p0
+ 
+@@ -1475,6 +1491,9 @@
+ .method public final onDisconnect()V
+     .locals 1
+ 
++    iget-object v0, p0, Lnodomain/freeyourgadget/gadgetbridge/service/devices/xiaomi/services/XiaomiRpkService;->bandnavLaunched:Ljava/util/HashMap;
++    invoke-virtual {v0}, Ljava/util/HashMap;->clear()V
++
+     .line 1
+     iget-object v0, p0, Lnodomain/freeyourgadget/gadgetbridge/service/devices/xiaomi/services/XiaomiRpkService;->pendingMessages:Ljava/util/HashMap;
+ 
+@@ -1653,6 +1672,12 @@
+ .method public final sendWearAppMessage(Ljava/lang/String;[B)V
+     .locals 2
+ 
++    invoke-virtual {p0, p1, p2}, Lnodomain/freeyourgadget/gadgetbridge/service/devices/xiaomi/services/XiaomiRpkService;->bandnavSendDirect(Ljava/lang/String;[B)Z
++    move-result v0
++    if-eqz v0, :bandnav_orig
++    return-void
++    :bandnav_orig
++
+     .line 1
+     new-instance v0, Lnodomain/freeyourgadget/gadgetbridge/export/FitExporter$$ExternalSyntheticLambda1;
+ 
+@@ -1742,3 +1767,175 @@
+     .line 46
+     return-void
+ .end method
++
++# ---- BandNav patch -------------------------------------------------------------
++# The band answers CMD_RPK_LAUNCH with CMD_RPK_LAUNCHED (20/6) only when the app really
++# starts. For an app already in the foreground the launch is ignored and queued messages
++# would wait forever. Once an app has reported launched, replay that 20/6 locally so the
++# message is sent right away; still send the launch so a closed app gets restarted, and
++# keep the latest payload queued so a real 20/6 after a restart delivers it.
++
++.method public final bandnavRecordLaunch(Lnodomain/freeyourgadget/gadgetbridge/proto/xiaomi/XiaomiProto$Command;)V
++    .locals 2
++
++    invoke-virtual {p1}, Lnodomain/freeyourgadget/gadgetbridge/proto/xiaomi/XiaomiProto$Command;->getSubtype()I
++    move-result v0
++    const/4 v1, 0x6
++    if-eq v0, v1, :record
++    return-void
++
++    :record
++    invoke-virtual {p1}, Lnodomain/freeyourgadget/gadgetbridge/proto/xiaomi/XiaomiProto$Command;->getRpk()Lnodomain/freeyourgadget/gadgetbridge/proto/xiaomi/Rpk;
++    move-result-object v0
++    invoke-virtual {v0}, Lnodomain/freeyourgadget/gadgetbridge/proto/xiaomi/Rpk;->getRpkDel()Lnodomain/freeyourgadget/gadgetbridge/proto/xiaomi/RpkInfoList;
++    move-result-object v0
++    invoke-virtual {v0}, Lnodomain/freeyourgadget/gadgetbridge/proto/xiaomi/RpkInfoList;->getId()Ljava/lang/String;
++    move-result-object v0
++    iget-object v1, p0, Lnodomain/freeyourgadget/gadgetbridge/service/devices/xiaomi/services/XiaomiRpkService;->bandnavLaunched:Ljava/util/HashMap;
++    invoke-virtual {v1, v0, p1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    return-void
++.end method
++
++.method public final bandnavSendDirect(Ljava/lang/String;[B)Z
++    .locals 4
++
++    iget-object v0, p0, Lnodomain/freeyourgadget/gadgetbridge/service/devices/xiaomi/services/XiaomiRpkService;->bandnavLast:Ljava/util/HashMap;
++    invoke-virtual {v0, p1, p2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++
++    iget-object v0, p0, Lnodomain/freeyourgadget/gadgetbridge/service/devices/xiaomi/services/XiaomiRpkService;->bandnavLaunched:Ljava/util/HashMap;
++    invoke-virtual {v0, p1}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
++    move-result-object v0
++    if-nez v0, :have
++    invoke-virtual {p0, p1}, Lnodomain/freeyourgadget/gadgetbridge/service/devices/xiaomi/services/XiaomiRpkService;->bandnavScheduleFallback(Ljava/lang/String;)V
++    const/4 v0, 0x0
++    return v0
++
++    :have
++    check-cast v0, Lnodomain/freeyourgadget/gadgetbridge/proto/xiaomi/XiaomiProto$Command;
++    iget-object v1, p0, Lnodomain/freeyourgadget/gadgetbridge/service/devices/xiaomi/services/XiaomiRpkService;->shaMap:Ljava/util/HashMap;
++    invoke-virtual {v1, p1}, Ljava/util/HashMap;->containsKey(Ljava/lang/Object;)Z
++    move-result v1
++    if-nez v1, :installed
++    invoke-virtual {p0, p1}, Lnodomain/freeyourgadget/gadgetbridge/service/devices/xiaomi/services/XiaomiRpkService;->bandnavScheduleFallback(Ljava/lang/String;)V
++    const/4 v0, 0x0
++    return v0
++
++    :installed
++    sget-object v3, Lnodomain/freeyourgadget/gadgetbridge/service/devices/xiaomi/services/XiaomiRpkService;->LOG:Lorg/slf4j/Logger;
++    const-string v2, "BandNav: direct message to {}"
++    invoke-interface {v3, v2, p1}, Lorg/slf4j/Logger;->info(Ljava/lang/String;Ljava/lang/Object;)V
++
++    iget-object v1, p0, Lnodomain/freeyourgadget/gadgetbridge/service/devices/xiaomi/services/XiaomiRpkService;->pendingMessages:Ljava/util/HashMap;
++    new-instance v2, Ljava/util/ArrayDeque;
++    invoke-direct {v2}, Ljava/util/ArrayDeque;-><init>()V
++    invoke-virtual {v2, p2}, Ljava/util/ArrayDeque;->add(Ljava/lang/Object;)Z
++    invoke-virtual {v1, p1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++
++    invoke-virtual {p0, p1}, Lnodomain/freeyourgadget/gadgetbridge/service/devices/xiaomi/services/XiaomiRpkService;->launchWearApp(Ljava/lang/String;)V
++    invoke-virtual {p0, v0}, Lnodomain/freeyourgadget/gadgetbridge/service/devices/xiaomi/services/XiaomiRpkService;->handleCommand(Lnodomain/freeyourgadget/gadgetbridge/proto/xiaomi/XiaomiProto$Command;)V
++
++    iget-object v1, p0, Lnodomain/freeyourgadget/gadgetbridge/service/devices/xiaomi/services/XiaomiRpkService;->pendingMessages:Ljava/util/HashMap;
++    new-instance v2, Ljava/util/ArrayDeque;
++    invoke-direct {v2}, Ljava/util/ArrayDeque;-><init>()V
++    invoke-virtual {v2, p2}, Ljava/util/ArrayDeque;->add(Ljava/lang/Object;)Z
++    invoke-virtual {v1, p1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++
++    const/4 v0, 0x1
++    return v0
++.end method
++
++# Message queued behind a launch (no 20/6 seen yet, or the rpk list was not known yet): an app that
++# is already open ignores the launch (Band 9 fw 2.2.90, Band 10), and some bands stop answering
++# launches after a long uptime. 4 s later, if the queue is still there, send it anyway as if the app
++# had reported launched; the latest message stays queued for a real 20/6. The official app sends
++# without waiting at all.
++
++.method public final bandnavScheduleFallback(Ljava/lang/String;)V
++    .locals 4
++
++    new-instance v0, Landroid/os/Handler;
++    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
++    move-result-object v1
++    invoke-direct {v0, v1}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
++    new-instance v1, Lnodomain/freeyourgadget/gadgetbridge/service/devices/xiaomi/services/XiaomiRpkService$BandnavFallback;
++    invoke-direct {v1, p0, p1}, Lnodomain/freeyourgadget/gadgetbridge/service/devices/xiaomi/services/XiaomiRpkService$BandnavFallback;-><init>(Lnodomain/freeyourgadget/gadgetbridge/service/devices/xiaomi/services/XiaomiRpkService;Ljava/lang/String;)V
++    const-wide/16 v2, 0xfa0
++    invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
++    return-void
++.end method
++
++.method public final bandnavFallback(Ljava/lang/String;)V
++    .locals 6
++
++    # a real 20/6 since the launch removed the queue: nothing to do
++    iget-object v0, p0, Lnodomain/freeyourgadget/gadgetbridge/service/devices/xiaomi/services/XiaomiRpkService;->pendingMessages:Ljava/util/HashMap;
++    invoke-virtual {v0, p1}, Ljava/util/HashMap;->containsKey(Ljava/lang/Object;)Z
++    move-result v0
++    if-nez v0, :has_pending
++    return-void
++
++    :has_pending
++    iget-object v0, p0, Lnodomain/freeyourgadget/gadgetbridge/service/devices/xiaomi/services/XiaomiRpkService;->shaMap:Ljava/util/HashMap;
++    invoke-virtual {v0, p1}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
++    move-result-object v0
++    check-cast v0, Lcom/google/protobuf/ByteString;
++    if-nez v0, :has_sha
++    # rpk list still on its way (first message of the connection): try again later
++    iget-object v0, p0, Lnodomain/freeyourgadget/gadgetbridge/service/devices/xiaomi/services/XiaomiRpkService;->awaitingList:Ljava/util/HashSet;
++    invoke-virtual {v0, p1}, Ljava/util/HashSet;->contains(Ljava/lang/Object;)Z
++    move-result v0
++    if-eqz v0, :no_list
++    invoke-virtual {p0, p1}, Lnodomain/freeyourgadget/gadgetbridge/service/devices/xiaomi/services/XiaomiRpkService;->bandnavScheduleFallback(Ljava/lang/String;)V
++    :no_list
++    return-void
++
++    :has_sha
++    sget-object v1, Lnodomain/freeyourgadget/gadgetbridge/service/devices/xiaomi/services/XiaomiRpkService;->LOG:Lorg/slf4j/Logger;
++    const-string v2, "BandNav: no launched reply from {}, sending anyway"
++    invoke-interface {v1, v2, p1}, Lorg/slf4j/Logger;->info(Ljava/lang/String;Ljava/lang/Object;)V
++
++    invoke-static {}, Lnodomain/freeyourgadget/gadgetbridge/proto/xiaomi/RpkInfoList;->newBuilder()Lnodomain/freeyourgadget/gadgetbridge/proto/xiaomi/RpkInfoList$Builder;
++    move-result-object v1
++    invoke-virtual {v1}, Lcom/google/protobuf/GeneratedMessageLite$Builder;->copyOnWrite()V
++    iget-object v2, v1, Lcom/google/protobuf/GeneratedMessageLite$Builder;->instance:Lcom/google/protobuf/GeneratedMessageLite;
++    check-cast v2, Lnodomain/freeyourgadget/gadgetbridge/proto/xiaomi/RpkInfoList;
++    invoke-static {v2, p1}, Lnodomain/freeyourgadget/gadgetbridge/proto/xiaomi/RpkInfoList;->-$$Nest$msetId(Lnodomain/freeyourgadget/gadgetbridge/proto/xiaomi/RpkInfoList;Ljava/lang/String;)V
++    invoke-virtual {v1}, Lcom/google/protobuf/GeneratedMessageLite$Builder;->copyOnWrite()V
++    iget-object v2, v1, Lcom/google/protobuf/GeneratedMessageLite$Builder;->instance:Lcom/google/protobuf/GeneratedMessageLite;
++    check-cast v2, Lnodomain/freeyourgadget/gadgetbridge/proto/xiaomi/RpkInfoList;
++    invoke-static {v2, v0}, Lnodomain/freeyourgadget/gadgetbridge/proto/xiaomi/RpkInfoList;->-$$Nest$msetSha(Lnodomain/freeyourgadget/gadgetbridge/proto/xiaomi/RpkInfoList;Lcom/google/protobuf/ByteString;)V
++    invoke-virtual {v1}, Lcom/google/protobuf/GeneratedMessageLite$Builder;->build()Lcom/google/protobuf/GeneratedMessageLite;
++    move-result-object v1
++    check-cast v1, Lnodomain/freeyourgadget/gadgetbridge/proto/xiaomi/RpkInfoList;
++
++    const/16 v2, 0x14
++    const/4 v3, 0x6
++    invoke-static {v2, v3}, Lorg/mapsforge/core/graphics/Cap$EnumUnboxingLocalUtility;->m(II)Lnodomain/freeyourgadget/gadgetbridge/proto/xiaomi/XiaomiProto$Command$Builder;
++    move-result-object v2
++    invoke-static {}, Lnodomain/freeyourgadget/gadgetbridge/proto/xiaomi/Rpk;->newBuilder()Lnodomain/freeyourgadget/gadgetbridge/proto/xiaomi/Rpk$Builder;
++    move-result-object v3
++    invoke-virtual {v3}, Lcom/google/protobuf/GeneratedMessageLite$Builder;->copyOnWrite()V
++    iget-object v4, v3, Lcom/google/protobuf/GeneratedMessageLite$Builder;->instance:Lcom/google/protobuf/GeneratedMessageLite;
++    check-cast v4, Lnodomain/freeyourgadget/gadgetbridge/proto/xiaomi/Rpk;
++    invoke-static {v4, v1}, Lnodomain/freeyourgadget/gadgetbridge/proto/xiaomi/Rpk;->-$$Nest$msetRpkDel(Lnodomain/freeyourgadget/gadgetbridge/proto/xiaomi/Rpk;Lnodomain/freeyourgadget/gadgetbridge/proto/xiaomi/RpkInfoList;)V
++    invoke-virtual {v2, v3}, Lnodomain/freeyourgadget/gadgetbridge/proto/xiaomi/XiaomiProto$Command$Builder;->setRpk(Lnodomain/freeyourgadget/gadgetbridge/proto/xiaomi/Rpk$Builder;)V
++    invoke-virtual {v2}, Lcom/google/protobuf/GeneratedMessageLite$Builder;->build()Lcom/google/protobuf/GeneratedMessageLite;
++    move-result-object v2
++    check-cast v2, Lnodomain/freeyourgadget/gadgetbridge/proto/xiaomi/XiaomiProto$Command;
++
++    invoke-virtual {p0, v2}, Lnodomain/freeyourgadget/gadgetbridge/service/devices/xiaomi/services/XiaomiRpkService;->handleCommand(Lnodomain/freeyourgadget/gadgetbridge/proto/xiaomi/XiaomiProto$Command;)V
++
++    iget-object v0, p0, Lnodomain/freeyourgadget/gadgetbridge/service/devices/xiaomi/services/XiaomiRpkService;->bandnavLast:Ljava/util/HashMap;
++    invoke-virtual {v0, p1}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
++    move-result-object v0
++    if-nez v0, :requeue
++    return-void
++
++    :requeue
++    new-instance v1, Ljava/util/ArrayDeque;
++    invoke-direct {v1}, Ljava/util/ArrayDeque;-><init>()V
++    invoke-virtual {v1, v0}, Ljava/util/ArrayDeque;->add(Ljava/lang/Object;)Z
++    iget-object v0, p0, Lnodomain/freeyourgadget/gadgetbridge/service/devices/xiaomi/services/XiaomiRpkService;->pendingMessages:Ljava/util/HashMap;
++    invoke-virtual {v0, p1, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    return-void
++.end method
