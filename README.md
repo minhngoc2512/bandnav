@@ -7,7 +7,7 @@ mũi tên, khoảng cách tới chỗ rẽ, tên đường, thời gian/quãng �
 
 *Google Maps turn-by-turn directions on the Xiaomi Smart Band 10, through Gadgetbridge. App UI in English and Vietnamese.*
 
-🌐 Trang giới thiệu: **https://minhngoc2512.github.io/bandnav/** · ☕ [Ủng hộ tác giả](#ủng-hộ--buy-me-a-coffee)
+🌐 Trang giới thiệu: **https://minhngoc2512.github.io/bandnav/** · 💬 Nhóm Telegram: **[t.me/miband_navigator](https://t.me/miband_navigator)** · ☕ [Ủng hộ tác giả](#ủng-hộ--buy-me-a-coffee)
 
 ## Tính năng
 
@@ -83,6 +83,13 @@ nhưng giữ **Tuỳ chọn nhà phát triển** bật. Nút **Huỷ ghép đôi
 Từ bản 0.6.0, app gửi thống kê sử dụng ẩn danh qua Firebase Analytics (Google): số lượt mở app, số lần chỉ đường và
 thời lượng, phiên bản app, dòng máy, quốc gia. Không gửi lộ trình, vị trí chính xác, auth key hay ID quảng cáo.
 Tắt được trong menu ⋮ → **Cài đặt** → *Gửi thống kê sử dụng ẩn danh*.
+
+## Hỏi đáp, báo lỗi
+
+Tham gia nhóm Telegram **[https://t.me/miband_navigator](https://t.me/miband_navigator)** để hỏi cách cài, báo lỗi, góp ý tính năng, hoặc mở
+[Issues](https://github.com/minhngoc2512/bandnav/issues) trên GitHub.
+
+*Questions and bug reports: join the Telegram group https://t.me/miband_navigator or open a GitHub issue.*
 
 ## Ủng hộ / Buy me a coffee
 
