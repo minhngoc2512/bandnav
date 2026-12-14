@@ -103,7 +103,58 @@
   footer { padding: 36px 0 50px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; }
 
-  [data-en] { }
+
+  /* phones */
+  header.top nav a { white-space: nowrap; }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 18px; }
+    header.top .wrap { height: 54px; gap: 10px; }
+    .brand { font-size: 17px; }
+    .brand-tail { display: none; }
+    header.top nav { gap: 12px; }
+
+    .hero { padding: 28px 0 40px; background: radial-gradient(500px 340px at 50% 0, rgba(47,208,138,.18), transparent 70%); }
+    .hero .wrap { gap: 22px; }
+    .band { width: 150px; height: 330px; border-radius: 75px; padding: 10px; box-shadow: 0 18px 40px rgba(0,0,0,.5), inset 0 0 0 2px #3a4743; }
+    .band::before, .band::after { width: 86px; height: 60px; border-radius: 22px; }
+    .band::before { top: -40px; } .band::after { bottom: -40px; }
+    .screen { border-radius: 65px; padding: 36px 8px 24px; }
+    .screen .dist { white-space: nowrap; }
+    .screen img { width: 74px; height: 74px; }
+    .screen .dist { font-size: 27px; }
+    .screen .road { font-size: 15px; min-height: 36px; margin-top: 2px; }
+    .screen .trip { font-size: 11px; margin-top: auto; }
+    .hero .band-col { padding: 26px 0 30px; }
+    .hero .text-col { text-align: center; }
+    .eyebrow { font-size: 12px; }
+    h1 { font-size: 31px; margin: 14px 0 12px; }
+    .lead { font-size: 16px; margin: 0 auto; }
+    .cta { flex-direction: column; gap: 10px; margin: 22px 0 12px; }
+    .btn { justify-content: center; width: 100%; padding: 14px 18px; }
+    .small { font-size: 13px; }
+
+    section { padding: 36px 0; }
+    .sub { margin-bottom: 22px; font-size: 15px; }
+    .grid { gap: 10px; }
+    .card { display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; padding: 16px; border-radius: 14px; }
+    .card .ic { grid-row: span 2; font-size: 22px; line-height: 1.2; }
+    .card h3 { margin: 0 0 4px; font-size: 16px; }
+    .card p { font-size: 14px; line-height: 1.5; }
+
+    .req { gap: 8px; margin-bottom: 18px; }
+    .req span { padding: 5px 12px; font-size: 13px; }
+    ol.steps li { padding: 14px 14px 14px 52px; }
+    ol.steps li::before { left: 12px; top: 13px; width: 28px; height: 28px; font-size: 14px; }
+    ol.steps li span { display: block; font-size: 14px; line-height: 1.5; margin-top: 2px; }
+    details { padding: 12px 14px; }
+    details p { font-size: 14px; }
+
+    .donate { gap: 20px; text-align: center; }
+    .donate .sub { margin-left: auto; margin-right: auto; }
+    .donate img { max-width: 240px; }
+    footer { padding: 26px 0 36px; font-size: 13px; text-align: center; }
+    footer .wrap { justify-content: center; }
+  }
   html[lang="en"] .vi { display: none; }
   html[lang="vi"] .en { display: none; }
 </style>
@@ -112,12 +163,12 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#"><img src="icon.png" alt="">Navigator for Xiaomi Band</a>
+    <a class="brand" href="#"><img src="icon.png" alt="">Navigator<span class="brand-tail">&nbsp;for Xiaomi Band</span></a>
     <nav>
       <a class="hide-sm" href="#features"><span class="vi">Tính năng</span><span class="en">Features</span></a>
       <a class="hide-sm" href="#install"><span class="vi">Cài đặt</span><span class="en">Install</span></a>
       <a class="hide-sm" href="#faq">FAQ</a>
-      <a href="#donate">☕ <span class="vi">Ủng hộ</span><span class="en">Donate</span></a>
+      <a class="nav-donate" href="#donate">☕ <span class="vi">Ủng hộ</span><span class="en">Donate</span></a>
       <button class="lang" id="langBtn" type="button">EN</button>
     </nav>
   </div>
@@ -125,7 +176,7 @@
 
 <section class="hero">
   <div class="wrap">
-    <div>
+    <div class="text-col">
       <span class="eyebrow"><span class="vi">Miễn phí · Không quảng cáo</span><span class="en">Free · No ads</span></span>
       <h1 class="vi">Chỉ đường Google Maps <span>ngay trên cổ tay</span></h1>
       <h1 class="en">Google Maps directions <span>right on your wrist</span></h1>
