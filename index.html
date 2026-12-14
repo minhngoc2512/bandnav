@@ -248,11 +248,11 @@
     </div>
     <ol class="steps">
       <li><b class="vi">Tải và cài Navigator</b><b class="en">Download and install Navigator</b>
-        <span class="vi">Tải file <code>Navigator-x.y.z.apk</code> ở trang <a href="https://github.com/minhngoc2512/bandnav/releases/latest">Releases</a>. Chrome/Play Protect cảnh báo thì chọn "Vẫn tải xuống" / "Cài đặt mà không quét".</span>
-        <span class="en">Get <code>Navigator-x.y.z.apk</code> from <a href="https://github.com/minhngoc2512/bandnav/releases/latest">Releases</a>. If Chrome/Play Protect warns, choose "Download anyway" / "Install without scanning".</span></li>
+        <span class="vi">Tải file <code>BandNav-x.y.z.apk</code> ở trang <a href="https://github.com/minhngoc2512/bandnav/releases/latest">Releases</a>. Chrome/Play Protect cảnh báo thì chọn "Vẫn tải xuống" / "Cài đặt mà không quét".</span>
+        <span class="en">Get <code>BandNav-x.y.z.apk</code> from <a href="https://github.com/minhngoc2512/bandnav/releases/latest">Releases</a>. If Chrome/Play Protect warns, choose "Download anyway" / "Install without scanning".</span></li>
       <li><b class="vi">Ghép đôi thiết lập tự động (nên làm)</b><b class="en">Pair automatic setup (recommended)</b>
-        <span class="vi">Trong Navigator bấm Ghép đôi, bật Gỡ lỗi không dây và nhập mã 6 số qua thông báo. Làm một lần, Navigator sẽ tự làm hộ các bước sau.</span>
-        <span class="en">In Navigator tap Pair, turn on Wireless debugging and enter the 6-digit code from the notification. Once only; Navigator then does the next steps for you.</span></li>
+        <span class="vi">Trong Navigator bấm Ghép đôi, bật Gỡ lỗi không dây và nhập mã 6 số qua thông báo. Làm một lần, Navigator sẽ tự làm hộ các bước sau. Cần Android 11 trở lên và <strong>điện thoại phải đang kết nối Wi-Fi</strong> khi thiết lập (Wi-Fi chỉ cần lúc này; khi đi đường chỉ dùng Bluetooth, 4G hay không có mạng đều được).</span>
+        <span class="en">In Navigator tap Pair, turn on Wireless debugging and enter the 6-digit code from the notification. Once only; Navigator then does the next steps for you. Needs Android 11+ and <strong>the phone must be on Wi-Fi</strong> during setup (only then; on the road it uses Bluetooth only, mobile data or no network is fine).</span></li>
       <li><b class="vi">Làm theo phần Thiết lập trong app</b><b class="en">Follow the in-app Setup</b>
         <span class="vi">Cài Gadgetbridge đã vá, lấy auth key, tắt Mi Fitness, ghép vòng trong Gadgetbridge, cấp quyền, cài app "Chỉ đường" lên vòng.</span>
         <span class="en">Install the patched Gadgetbridge, get the auth key, turn off Mi Fitness, pair the band in Gadgetbridge, grant permissions, install the band app.</span></li>
@@ -331,7 +331,7 @@
 
   let saved = null;
   try { saved = localStorage.getItem('lang'); } catch (e) {}
-  setLang(saved || (navigator.language && !navigator.language.startsWith('vi') ? 'en' : 'vi'));
+  setLang(saved || 'vi'); // Vietnamese by default; EN button switches
 
   // latest release: direct APK link and version
   fetch('https://api.github.com/repos/minhngoc2512/bandnav/releases?per_page=20')
