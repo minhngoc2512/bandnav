@@ -7,6 +7,8 @@ mũi tên, khoảng cách tới chỗ rẽ, tên đường, thời gian/quãng �
 
 *Google Maps turn-by-turn directions on the Xiaomi Smart Band 10, through Gadgetbridge. App UI in English and Vietnamese.*
 
+🌐 Trang giới thiệu: **https://minhngoc2512.github.io/bandnav/** · ☕ [Ủng hộ tác giả](#ủng-hộ--buy-me-a-coffee)
+
 ## Tính năng
 
 - Màn hình dẫn đường cập nhật liên tục trên vòng (không phải thông báo bật lên mỗi lần đổi chỉ dẫn).
@@ -102,6 +104,16 @@ trong khung Thiết lập tự động để xem cách bật. Nếu Shizuku đan
 - **Vòng không hiện gì khi chỉ đường**: trên máy Xiaomi kiểm tra **Tự khởi chạy** của BandNav (Bảo mật → Tự khởi chạy, hoặc
   bước "Cho phép Tự khởi chạy" trong app). Khi bị tắt, HyperOS không cho BandNav đọc thông báo của Maps dù đã cấp quyền.
   Kiểm tra thêm *Allow messages to watch apps* trong Gadgetbridge và Gadgetbridge là bản đã vá.
+
+## Ủng hộ / Buy me a coffee
+
+BandNav miễn phí và không có quảng cáo. Nếu app giúp ích cho bạn, có thể mời tác giả một ly cà phê: quét mã bằng MoMo
+hoặc app ngân hàng bất kỳ (VietQR / Napas 247). Cảm ơn bạn! ☕
+
+*BandNav is free and ad-free. If it helps you, you can buy the author a coffee: scan with MoMo or any Vietnamese banking
+app (VietQR / Napas 247).*
+
+<img src="assets/donate-momo.png" width="260" alt="Mã QR MoMo / VietQR ủng hộ tác giả">
 
 ## Giấy phép
 
