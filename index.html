@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BandNav: chỉ đường Google Maps trên Xiaomi Smart Band 10</title>
-<meta name="description" content="BandNav hiện chỉ dẫn rẽ từng bước của Google Maps lên Xiaomi Smart Band 10: mũi tên, khoảng cách, tên đường, giờ đến, rung trước mỗi chỗ rẽ. Miễn phí, không thu thập dữ liệu.">
-<meta property="og:title" content="BandNav: Google Maps trên Xiaomi Smart Band 10">
-<meta property="og:description" content="Chỉ đường rẽ từng bước, rung trước mỗi chỗ rẽ. Miễn phí, không thu thập dữ liệu.">
+<title>Navigator for Xiaomi Band: chỉ đường Google Maps trên Xiaomi Smart Band 10</title>
+<meta name="description" content="Navigator hiện chỉ dẫn rẽ từng bước của Google Maps lên Xiaomi Smart Band 10: mũi tên, khoảng cách, tên đường, giờ đến, rung trước mỗi chỗ rẽ. Miễn phí.">
+<meta property="og:title" content="Navigator for Xiaomi Band: Google Maps trên Xiaomi Smart Band 10">
+<meta property="og:description" content="Chỉ đường rẽ từng bước, rung trước mỗi chỗ rẽ. Miễn phí.">
 <meta property="og:image" content="https://minhngoc2512.github.io/bandnav/icon.png">
 <meta property="og:type" content="website">
 <link rel="icon" href="icon.png">
@@ -112,7 +112,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#"><img src="icon.png" alt="">BandNav</a>
+    <a class="brand" href="#"><img src="icon.png" alt="">Navigator for Xiaomi Band</a>
     <nav>
       <a class="hide-sm" href="#features"><span class="vi">Tính năng</span><span class="en">Features</span></a>
       <a class="hide-sm" href="#install"><span class="vi">Cài đặt</span><span class="en">Install</span></a>
@@ -126,20 +126,20 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="eyebrow"><span class="vi">Miễn phí · Không quảng cáo · Không thu thập dữ liệu</span><span class="en">Free · No ads · No data collection</span></span>
+      <span class="eyebrow"><span class="vi">Miễn phí · Không quảng cáo</span><span class="en">Free · No ads</span></span>
       <h1 class="vi">Chỉ đường Google Maps <span>ngay trên cổ tay</span></h1>
       <h1 class="en">Google Maps directions <span>right on your wrist</span></h1>
-      <p class="lead vi">BandNav đưa chỉ dẫn rẽ từng bước của Google Maps lên <b>Xiaomi Smart Band 10</b>: mũi tên, khoảng cách tới chỗ rẽ, tên đường, thời gian còn lại và giờ đến. Vòng rung trước mỗi chỗ rẽ, bạn không cần rút điện thoại ra khi đang đi đường.</p>
-      <p class="lead en">BandNav puts Google Maps turn-by-turn directions on the <b>Xiaomi Smart Band 10</b>: arrow, distance to the turn, street name, time left and arrival time. The band vibrates before every turn, so your phone stays in your pocket.</p>
+      <p class="lead vi">Navigator đưa chỉ dẫn rẽ từng bước của Google Maps lên <b>Xiaomi Smart Band 10</b>: mũi tên, khoảng cách tới chỗ rẽ, tên đường, thời gian còn lại và giờ đến. Vòng rung trước mỗi chỗ rẽ, bạn không cần rút điện thoại ra khi đang đi đường.</p>
+      <p class="lead en">Navigator puts Google Maps turn-by-turn directions on the <b>Xiaomi Smart Band 10</b>: arrow, distance to the turn, street name, time left and arrival time. The band vibrates before every turn, so your phone stays in your pocket.</p>
       <div class="cta">
-        <a class="btn primary" id="dlBtn" href="https://github.com/minhngoc2512/bandnav/releases/latest">⬇ <span class="vi">Tải BandNav</span><span class="en">Download BandNav</span> <span id="ver"></span></a>
+        <a class="btn primary" id="dlBtn" href="https://github.com/minhngoc2512/bandnav/releases/latest">⬇ <span class="vi">Tải Navigator</span><span class="en">Download Navigator</span> <span id="ver"></span></a>
         <a class="btn" href="https://github.com/minhngoc2512/bandnav#cài-đặt"><span class="vi">Hướng dẫn cài đặt</span><span class="en">Setup guide</span></a>
       </div>
-      <div class="small vi">Android 8 trở lên · Google Maps · Gadgetbridge (BandNav tự cài bản cần thiết)</div>
-      <div class="small en">Android 8+ · Google Maps · Gadgetbridge (BandNav installs the build it needs)</div>
+      <div class="small vi">Android 8 trở lên · Google Maps · Gadgetbridge (Navigator tự cài bản cần thiết)</div>
+      <div class="small en">Android 8+ · Google Maps · Gadgetbridge (Navigator installs the build it needs)</div>
     </div>
     <div class="band-col">
-      <div class="band" aria-label="BandNav on the band">
+      <div class="band" aria-label="Navigator on the band">
         <div class="screen">
           <img id="demoArrow" src="assets/turn_right.png" alt="">
           <div class="dist" id="demoDist">200 m</div>
@@ -175,12 +175,12 @@
         <p class="en">Start navigating and the band shows the screen; stop and the band app closes.</p></div>
       <div class="card"><div class="ic">🛠️</div>
         <h3 class="vi">Thiết lập có hướng dẫn</h3><h3 class="en">Guided setup</h3>
-        <p class="vi">Ghép đôi một lần với Gỡ lỗi không dây của điện thoại, BandNav tự làm phần lớn các bước: lấy auth key, cấp quyền, cài app lên vòng.</p>
-        <p class="en">Pair once with the phone's Wireless debugging and BandNav does most steps for you: auth key, permissions, band app install.</p></div>
-      <div class="card"><div class="ic">🔒</div>
-        <h3 class="vi">Riêng tư</h3><h3 class="en">Private</h3>
-        <p class="vi">Không tài khoản, không máy chủ. Chỉ đường chỉ đi từ Google Maps tới vòng, qua Gadgetbridge trên chính điện thoại.</p>
-        <p class="en">No account, no server. Directions go only from Google Maps to the band, through Gadgetbridge on your phone.</p></div>
+        <p class="vi">Ghép đôi một lần với Gỡ lỗi không dây của điện thoại, Navigator tự làm phần lớn các bước: lấy auth key, cấp quyền, cài app lên vòng.</p>
+        <p class="en">Pair once with the phone's Wireless debugging and Navigator does most steps for you: auth key, permissions, band app install.</p></div>
+      <div class="card"><div class="ic">🔔</div>
+        <h3 class="vi">Báo bản mới</h3><h3 class="en">Update alerts</h3>
+        <p class="vi">App tự kiểm tra và báo ngay trên màn hình chính khi có bản mới, tải về bằng một chạm.</p>
+        <p class="en">The app checks for new versions and shows them on its main screen, one tap to download.</p></div>
     </div>
   </div>
 </section>
@@ -188,12 +188,12 @@
 <section class="alt">
   <div class="wrap">
     <h2 class="vi">Cách hoạt động</h2><h2 class="en">How it works</h2>
-    <p class="sub vi">BandNav đọc thông báo chỉ đường của Google Maps và gửi lên app "Chỉ đường" trên vòng qua Gadgetbridge (ứng dụng mã nguồn mở kết nối vòng mà không cần Mi Fitness).</p>
-    <p class="sub en">BandNav reads Google Maps' navigation notification and sends it to the "Navigation" app on the band through Gadgetbridge (an open-source app that talks to the band without Mi Fitness).</p>
+    <p class="sub vi">Navigator đọc thông báo chỉ đường của Google Maps và gửi lên app "Chỉ đường" trên vòng qua Gadgetbridge (ứng dụng mã nguồn mở kết nối vòng mà không cần Mi Fitness).</p>
+    <p class="sub en">Navigator reads Google Maps' navigation notification and sends it to the "Navigation" app on the band through Gadgetbridge (an open-source app that talks to the band without Mi Fitness).</p>
     <div class="flow">
       <div class="node"><b>Google Maps</b><span class="vi">chỉ đường như bình thường</span><span class="en">navigate as usual</span></div>
       <div class="arrow">→</div>
-      <div class="node"><b>BandNav</b><span class="vi">đọc hướng rẽ, khoảng cách, tên đường, giờ đến</span><span class="en">reads turn, distance, street, ETA</span></div>
+      <div class="node"><b>Navigator</b><span class="vi">đọc hướng rẽ, khoảng cách, tên đường, giờ đến</span><span class="en">reads turn, distance, street, ETA</span></div>
       <div class="arrow">→</div>
       <div class="node"><b>Gadgetbridge</b><span class="vi">gửi qua Bluetooth</span><span class="en">sends over Bluetooth</span></div>
       <div class="arrow">→</div>
@@ -210,12 +210,12 @@
       <span class="vi">Vòng đã từng ghép với Mi Fitness</span><span class="en">Band previously paired with Mi Fitness</span>
     </div>
     <ol class="steps">
-      <li><b class="vi">Tải và cài BandNav</b><b class="en">Download and install BandNav</b>
-        <span class="vi">Tải file <code>BandNav-x.y.z.apk</code> ở trang <a href="https://github.com/minhngoc2512/bandnav/releases/latest">Releases</a>. Chrome/Play Protect cảnh báo thì chọn "Vẫn tải xuống" / "Cài đặt mà không quét".</span>
-        <span class="en">Get <code>BandNav-x.y.z.apk</code> from <a href="https://github.com/minhngoc2512/bandnav/releases/latest">Releases</a>. If Chrome/Play Protect warns, choose "Download anyway" / "Install without scanning".</span></li>
+      <li><b class="vi">Tải và cài Navigator</b><b class="en">Download and install Navigator</b>
+        <span class="vi">Tải file <code>Navigator-x.y.z.apk</code> ở trang <a href="https://github.com/minhngoc2512/bandnav/releases/latest">Releases</a>. Chrome/Play Protect cảnh báo thì chọn "Vẫn tải xuống" / "Cài đặt mà không quét".</span>
+        <span class="en">Get <code>Navigator-x.y.z.apk</code> from <a href="https://github.com/minhngoc2512/bandnav/releases/latest">Releases</a>. If Chrome/Play Protect warns, choose "Download anyway" / "Install without scanning".</span></li>
       <li><b class="vi">Ghép đôi thiết lập tự động (nên làm)</b><b class="en">Pair automatic setup (recommended)</b>
-        <span class="vi">Trong BandNav bấm Ghép đôi, bật Gỡ lỗi không dây và nhập mã 6 số qua thông báo. Làm một lần, BandNav sẽ tự làm hộ các bước sau.</span>
-        <span class="en">In BandNav tap Pair, turn on Wireless debugging and enter the 6-digit code from the notification. Once only; BandNav then does the next steps for you.</span></li>
+        <span class="vi">Trong Navigator bấm Ghép đôi, bật Gỡ lỗi không dây và nhập mã 6 số qua thông báo. Làm một lần, Navigator sẽ tự làm hộ các bước sau.</span>
+        <span class="en">In Navigator tap Pair, turn on Wireless debugging and enter the 6-digit code from the notification. Once only; Navigator then does the next steps for you.</span></li>
       <li><b class="vi">Làm theo phần Thiết lập trong app</b><b class="en">Follow the in-app Setup</b>
         <span class="vi">Cài Gadgetbridge đã vá, lấy auth key, tắt Mi Fitness, ghép vòng trong Gadgetbridge, cấp quyền, cài app "Chỉ đường" lên vòng.</span>
         <span class="en">Install the patched Gadgetbridge, get the auth key, turn off Mi Fitness, pair the band in Gadgetbridge, grant permissions, install the band app.</span></li>
@@ -231,17 +231,14 @@
   <div class="wrap">
     <h2>FAQ</h2>
     <details><summary><span class="vi">Có dùng được với Mi Band 9 hoặc 11 không?</span><span class="en">Does it work with Mi Band 9 or 11?</span></summary>
-      <p class="vi">BandNav được làm và thử trên Smart Band 10. Band 9 dùng cùng giao thức nên nhiều khả năng chạy được nhưng chưa thử; Band 11 chưa rõ. Nếu bạn thử, hãy báo kết quả ở trang Issues.</p>
-      <p class="en">BandNav is built and tested on the Smart Band 10. The Band 9 uses the same protocol and will probably work but is untested; the Band 11 is unknown. If you try it, please report on the Issues page.</p></details>
+      <p class="vi">Navigator được làm và thử trên Smart Band 10. Band 9 dùng cùng giao thức nên nhiều khả năng chạy được nhưng chưa thử; Band 11 chưa rõ. Nếu bạn thử, hãy báo kết quả ở trang Issues.</p>
+      <p class="en">Navigator is built and tested on the Smart Band 10. The Band 9 uses the same protocol and will probably work but is untested; the Band 11 is unknown. If you try it, please report on the Issues page.</p></details>
     <details><summary><span class="vi">Tại sao cần Gadgetbridge? Có dùng song song với Mi Fitness được không?</span><span class="en">Why Gadgetbridge? Can I keep Mi Fitness?</span></summary>
-      <p class="vi">Mi Fitness không cho app khác gửi dữ liệu lên vòng; Gadgetbridge thì có. Vòng chỉ kết nối được với một app một lúc, nên khi dùng BandNav, Mi Fitness phải tắt.</p>
-      <p class="en">Mi Fitness does not let other apps send data to the band; Gadgetbridge does. The band connects to one app at a time, so Mi Fitness has to be off while using BandNav.</p></details>
+      <p class="vi">Mi Fitness không cho app khác gửi dữ liệu lên vòng; Gadgetbridge thì có. Vòng chỉ kết nối được với một app một lúc, nên khi dùng Navigator, Mi Fitness phải tắt.</p>
+      <p class="en">Mi Fitness does not let other apps send data to the band; Gadgetbridge does. The band connects to one app at a time, so Mi Fitness has to be off while using Navigator.</p></details>
     <details><summary><span class="vi">Vòng không cập nhật khi chuyển sang app khác?</span><span class="en">The band stops updating when I switch apps?</span></summary>
-      <p class="vi">Từ bản 0.5.1, BandNav giữ thông báo "BandNav đang chạy" để HyperOS không đóng băng app. Trên máy Xiaomi kiểm tra thêm Tự khởi chạy của BandNav và Gadgetbridge (HyperOS tắt mục này sau mỗi lần cập nhật).</p>
-      <p class="en">Since 0.5.1, BandNav keeps a "BandNav is running" notification so HyperOS does not freeze it. On Xiaomi phones also check Autostart for BandNav and Gadgetbridge (HyperOS turns it off after every update).</p></details>
-    <details><summary><span class="vi">BandNav có thu thập dữ liệu không?</span><span class="en">Does BandNav collect data?</span></summary>
-      <p class="vi">Không. BandNav không có tài khoản hay máy chủ; nó chỉ kết nối Internet để kiểm tra bản cập nhật trên GitHub và tải Gadgetbridge khi bạn bấm cài.</p>
-      <p class="en">No. There is no account or server; BandNav only goes online to check GitHub for updates and to download Gadgetbridge when you tap install.</p></details>
+      <p class="vi">Từ bản 0.5.1, Navigator giữ thông báo "Navigator đang chạy" để HyperOS không đóng băng app. Trên máy Xiaomi kiểm tra thêm Tự khởi chạy của Navigator và Gadgetbridge (HyperOS tắt mục này sau mỗi lần cập nhật).</p>
+      <p class="en">Since 0.5.1, Navigator keeps a "Navigator is running" notification so HyperOS does not freeze it. On Xiaomi phones also check Autostart for Navigator and Gadgetbridge (HyperOS turns it off after every update).</p></details>
   </div>
 </section>
 
@@ -249,8 +246,8 @@
   <div class="wrap donate">
     <div>
       <h2>☕ <span class="vi">Mời tác giả một ly cà phê</span><span class="en">Buy me a coffee</span></h2>
-      <p class="sub vi">BandNav miễn phí và không có quảng cáo. Nếu app giúp ích cho bạn, bạn có thể ủng hộ chi phí phát triển bằng cách quét mã QR với MoMo hoặc bất kỳ app ngân hàng nào (VietQR / Napas 247). Cảm ơn bạn rất nhiều!</p>
-      <p class="sub en">BandNav is free and ad-free. If it helps you, you can support its development by scanning the QR code with MoMo or any Vietnamese banking app (VietQR / Napas 247). Thank you!</p>
+      <p class="sub vi">Navigator miễn phí và không có quảng cáo. Nếu app giúp ích cho bạn, bạn có thể ủng hộ chi phí phát triển bằng cách quét mã QR với MoMo hoặc bất kỳ app ngân hàng nào (VietQR / Napas 247). Cảm ơn bạn rất nhiều!</p>
+      <p class="sub en">Navigator is free and ad-free. If it helps you, you can support its development by scanning the QR code with MoMo or any Vietnamese banking app (VietQR / Napas 247). Thank you!</p>
       <p class="small vi">Góp ý, báo lỗi: <a href="https://github.com/minhngoc2512/bandnav/issues">GitHub Issues</a></p>
       <p class="small en">Feedback and bug reports: <a href="https://github.com/minhngoc2512/bandnav/issues">GitHub Issues</a></p>
     </div>
@@ -260,7 +257,7 @@
 
 <footer>
   <div class="wrap">
-    <div>© 2026 Minh Ngoc · BandNav <span class="vi">miễn phí</span><span class="en">is free</span> · <a href="https://github.com/minhngoc2512/bandnav">GitHub</a></div>
+    <div>© 2026 Minh Ngoc · Navigator <span class="vi">miễn phí</span><span class="en">is free</span> · <a href="https://github.com/minhngoc2512/bandnav">GitHub</a></div>
     <div class="vi">Gadgetbridge đã vá: AGPL-3.0, <a href="https://github.com/minhngoc2512/bandnav/tree/main/gb-patch">mã nguồn bản vá</a>. Không liên kết với Xiaomi, Google hay Gadgetbridge.</div>
     <div class="en">Patched Gadgetbridge: AGPL-3.0, <a href="https://github.com/minhngoc2512/bandnav/tree/main/gb-patch">patch source</a>. Not affiliated with Xiaomi, Google or Gadgetbridge.</div>
   </div>
