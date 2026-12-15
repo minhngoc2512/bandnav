@@ -140,7 +140,9 @@ nhưng giữ **Tuỳ chọn nhà phát triển** bật. Nút **Huỷ ghép đôi
 - **Thiết lập tự động báo "Cần kết nối Wi-Fi" / "Gỡ lỗi không dây đang tắt"**: kết nối Wi-Fi; kiểm tra Tuỳ chọn nhà phát
   triển còn bật (tắt nó thì Android tắt luôn Gỡ lỗi không dây).
 - **Android không cho bật quyền đọc thông báo** (app cài từ file): Cài đặt → Ứng dụng → Navigator → ⋮ → Cho phép cài đặt bị hạn chế.
-- **Không hiện gì khi chỉ đường**: bấm **Hiện thử trên thiết bị** ở mục Chỉ đường. Trên máy Xiaomi kiểm tra **Tự khởi chạy** của
+- **Không hiện gì khi chỉ đường**: phải nhấn **Bắt đầu** trong Google Maps, và thanh thông báo của điện thoại phải có thông báo
+  chỉ đường của Maps. Bản 0.7.0 trở về trước không đọc được khi Maps bật *Cập nhật trực tiếp* (Live Updates): hãy cập nhật lên 0.7.1.
+  Vẫn chưa được thì bấm **Hiện thử trên thiết bị** ở mục Chỉ đường. Trên máy Xiaomi kiểm tra **Tự khởi chạy** của
   Navigator. Ở chế độ Gadgetbridge kiểm tra thêm *Allow messages to watch apps* và Gadgetbridge là bản đã vá.
 - **Báo lỗi**: gửi kèm **Thiết bị → Nhật ký kỹ thuật** (không chứa khoá, địa chỉ hay nội dung thông báo).
 
