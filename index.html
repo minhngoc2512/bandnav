@@ -93,6 +93,10 @@
   ol.steps li b { display: block; }
   ol.steps li span { color: var(--muted); font-size: 15px; }
 
+  ol.steps li:not(.plain) { display: grid; grid-template-columns: 1fr minmax(0, 420px); gap: 28px; align-items: start; }
+  ol.steps li img { width: 100%; height: auto; border-radius: 12px; }
+  @media (max-width: 860px) { ol.steps li:not(.plain) { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
+
   .req { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
   .req span { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; color: var(--muted); }
 
@@ -151,6 +155,7 @@
     ol.steps li { padding: 14px 14px 14px 52px; }
     ol.steps li::before { left: 12px; top: 13px; width: 28px; height: 28px; font-size: 14px; }
     ol.steps li span { display: block; font-size: 14px; line-height: 1.5; margin-top: 2px; }
+    ol.steps li img { width: calc(100% + 38px); max-width: none; margin-left: -38px; }
     details { padding: 12px 14px; }
     details p { font-size: 14px; }
 
@@ -258,21 +263,34 @@
       <span class="vi">Thiết bị đã ghép với Mi Fitness trên điện thoại này</span><span class="en">Band paired with Mi Fitness on this phone</span>
     </div>
     <ol class="steps">
-      <li><b class="vi">Tải và cài Navigator</b><b class="en">Download and install Navigator</b>
+      <li><div><b class="vi">Tải và cài Navigator</b><b class="en">Download and install Navigator</b>
         <span class="vi">Tải file <code>BandNav-x.y.z.apk</code> ở trang <a href="https://github.com/minhngoc2512/bandnav/releases/latest">Releases</a>. Chrome/Play Protect cảnh báo thì chọn "Vẫn tải xuống" / "Cài đặt mà không quét".</span>
-        <span class="en">Get <code>BandNav-x.y.z.apk</code> from <a href="https://github.com/minhngoc2512/bandnav/releases/latest">Releases</a>. If Chrome/Play Protect warns, choose "Download anyway" / "Install without scanning".</span></li>
-      <li><b class="vi">Chọn thiết bị và lấy khoá xác thực</b><b class="en">Choose the band and get its auth key</b>
-        <span class="vi">Navigator tự tìm khoá (cần Android 11 trở lên, ghép Gỡ lỗi không dây một lần qua Wi-Fi), hoặc lấy từ file log của Mi Fitness mà không cần bật gỡ lỗi, hoặc dán khoá bạn đã có. Khoá được mã hoá và chỉ lưu trên điện thoại.</span>
-        <span class="en">Navigator can find the key itself (Android 11+, pair Wireless debugging once over Wi-Fi), read it from a Mi Fitness log file with no debugging at all, or take a key you already have. The key is encrypted and stays on the phone.</span></li>
-      <li><b class="vi">Kết nối và cài app lên thiết bị</b><b class="en">Connect and install the band app</b>
+        <span class="en">Get <code>BandNav-x.y.z.apk</code> from <a href="https://github.com/minhngoc2512/bandnav/releases/latest">Releases</a>. If Chrome/Play Protect warns, choose "Download anyway" / "Install without scanning".</span></div>
+        <img class="vi" src="assets/step-1-vi.webp" width="1000" height="680" loading="lazy" alt="Tải và cài Navigator">
+        <img class="en" src="assets/step-1-en.webp" width="1000" height="680" loading="lazy" alt="Download and install Navigator"></li>
+      <li><div><b class="vi">Chọn thiết bị</b><b class="en">Choose your band</b>
+        <span class="vi">Mở Navigator, bấm Tiếp tục thiết lập rồi Tìm thiết bị, cho phép Thiết bị lân cận và chọn Smart Band 10 của bạn. Thiết bị phải đang ghép với Mi Fitness trên điện thoại này; chưa tắt hay gỡ Mi Fitness ở bước này.</span>
+        <span class="en">Open Navigator, tap Continue setup, then Find band, allow Nearby devices and pick your Smart Band 10. The band must be paired with Mi Fitness on this phone; do not turn off or uninstall Mi Fitness yet.</span></div>
+        <img class="vi" src="assets/step-2-vi.webp" width="1000" height="680" loading="lazy" alt="Chọn thiết bị">
+        <img class="en" src="assets/step-2-en.webp" width="1000" height="680" loading="lazy" alt="Choose your band"></li>
+      <li><div><b class="vi">Lấy khoá xác thực</b><b class="en">Get the auth key</b>
+        <span class="vi">Máy <strong>Xiaomi, Redmi, POCO</strong>: để Navigator tự tìm (cần Android 11 trở lên, ghép Gỡ lỗi không dây một lần qua Wi-Fi). Máy hãng khác: lấy từ file log của Mi Fitness, không cần bật gỡ lỗi; file zip nằm trong <code>Download/wearablelog</code>, lấy xong hãy xoá vì trong đó có khoá. Bạn cũng có thể dán khoá đã có. Khoá được mã hoá và chỉ lưu trên điện thoại.</span>
+        <span class="en"><strong>Xiaomi, Redmi and POCO</strong> phones: let Navigator find it (Android 11+, pair Wireless debugging once over Wi-Fi). Other phones: read it from a Mi Fitness log file, with no debugging; the zip file is in <code>Download/wearablelog</code>, so delete it afterwards because it contains the key. You can also paste a key you already have. The key is encrypted and stays on the phone.</span></div>
+        <img class="vi" src="assets/step-3-vi.webp" width="1000" height="680" loading="lazy" alt="Lấy khoá xác thực">
+        <img class="en" src="assets/step-3-en.webp" width="1000" height="680" loading="lazy" alt="Get the auth key"></li>
+      <li><div><b class="vi">Kết nối và cài app lên thiết bị</b><b class="en">Connect and install the band app</b>
         <span class="vi">Lấy khoá xong thì tắt hẳn Mi Fitness, kể cả chạy nền (vuốt tắt app là chưa đủ), rồi để Navigator kết nối và cài app "Chỉ đường". Trên máy <strong>Xiaomi, Redmi, POCO</strong> bắt buộc gỡ thêm dịch vụ Xiaomi Interconnectivity, việc này cần bật gỡ lỗi một lần, xong tắt được. Máy hãng khác không cần bước này (chưa thử trên máy thật).</span>
-        <span class="en">Once you have the key, turn Mi Fitness off completely, background activity included (swiping it away is not enough), then let Navigator connect and install the band app. <strong>Xiaomi, Redmi and POCO</strong> phones must also remove the Xiaomi Interconnectivity service; that needs debugging once, and you can turn it off afterwards. Other makes do not need this step (not yet tested on a real phone).</span></li>
-      <li><b class="vi">Cho phép chạy nền</b><b class="en">Allow background use</b>
+        <span class="en">Once you have the key, turn Mi Fitness off completely, background activity included (swiping it away is not enough), then let Navigator connect and install the band app. <strong>Xiaomi, Redmi and POCO</strong> phones must also remove the Xiaomi Interconnectivity service; that needs debugging once, and you can turn it off afterwards. Other makes do not need this step (not yet tested on a real phone).</span></div>
+        <img class="vi" src="assets/step-4-vi.webp" width="1000" height="680" loading="lazy" alt="Kết nối và cài app lên thiết bị">
+        <img class="en" src="assets/step-4-en.webp" width="1000" height="680" loading="lazy" alt="Connect and install the band app"></li>
+      <li><div><b class="vi">Cho phép chạy nền</b><b class="en">Allow background use</b>
         <span class="vi">Quyền đọc thông báo để lấy chỉ dẫn của Google Maps, Tự khởi chạy trên máy Xiaomi và không giới hạn pin.</span>
-        <span class="en">Notification access to read Google Maps' directions, Autostart on Xiaomi phones, and no battery limits.</span></li>
-      <li><b class="vi">Bắt đầu chỉ đường trong Google Maps</b><b class="en">Start navigating in Google Maps</b>
+        <span class="en">Notification access to read Google Maps' directions, Autostart on Xiaomi phones, and no battery limits.</span></div>
+        <img class="vi" src="assets/step-5-vi.webp" width="1000" height="680" loading="lazy" alt="Cho phép chạy nền">
+        <img class="en" src="assets/step-5-en.webp" width="1000" height="680" loading="lazy" alt="Allow background use"></li>
+      <li class="plain"><div><b class="vi">Bắt đầu chỉ đường trong Google Maps</b><b class="en">Start navigating in Google Maps</b>
         <span class="vi">Thiết bị tự hiện màn hình dẫn đường. Đặt ngôn ngữ Google Maps là English (US) để nhận dạng chính xác nhất.</span>
-        <span class="en">The band shows the navigation screen. Set Google Maps' language to English (US) for the best recognition.</span></li>
+        <span class="en">The band shows the navigation screen. Set Google Maps' language to English (US) for the best recognition.</span></div></li>
     </ol>
     <p class="small" style="margin-top:18px"><span class="vi">Hướng dẫn chi tiết và khắc phục sự cố:</span><span class="en">Full guide and troubleshooting (Vietnamese):</span> <a href="https://github.com/minhngoc2512/bandnav#cài-đặt">README</a></p>
   </div>
