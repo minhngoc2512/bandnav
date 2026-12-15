@@ -71,6 +71,7 @@ tự động, Navigator tự bật lại; nếu không, bấm nút ở bước T
 Làm **sau khi đã lấy khoá xác thực**. Chỉ vuốt tắt app là chưa đủ: Mi Fitness tự chạy lại và giữ thiết bị.
 
 - **Đã bật thiết lập tự động**: bấm **Tắt** ở bước *Tắt Mi Fitness* trong Navigator. Không mất dữ liệu, bật lại được ở chính bước đó.
+  Từ bản 0.7.2, ai đã làm tay trước đó vẫn bấm được **Tắt hẳn Mi Fitness** ở bước này.
 - **Làm tay**: Cài đặt → Ứng dụng → Mi Fitness → **Buộc dừng**, tắt **Tự khởi chạy**, và trong phần Quyền không cho phép
   **Thiết bị ở gần** (nếu máy có các mục này). Vẫn không kết nối được thì gỡ Mi Fitness; gỡ sẽ xoá luôn log chứa khoá.
 
