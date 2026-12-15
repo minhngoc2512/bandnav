@@ -76,6 +76,10 @@
   .card h3 { margin: 10px 0 6px; font-size: 18px; }
   .card p { margin: 0; color: var(--muted); font-size: 15px; }
 
+  .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 32px 0 10px; }
+  .shots img { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+  @media (max-width: 860px) { .shots { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; } .shots img { flex: 0 0 220px; width: 220px; scroll-snap-align: start; } }
+
   .flow { display: flex; align-items: stretch; gap: 10px; flex-wrap: wrap; }
   .flow .node { flex: 1 1 180px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
   .flow .node b { display: block; font-size: 17px; }
@@ -182,15 +186,15 @@
       <span class="eyebrow"><span class="vi">Miễn phí · Không quảng cáo</span><span class="en">Free · No ads</span></span>
       <h1 class="vi">Chỉ đường Google Maps <span>ngay trên cổ tay</span></h1>
       <h1 class="en">Google Maps directions <span>right on your wrist</span></h1>
-      <p class="lead vi">Navigator đưa chỉ dẫn rẽ từng bước của Google Maps lên <b>Xiaomi Smart Band 10</b>: mũi tên, khoảng cách tới chỗ rẽ, tên đường, thời gian còn lại và giờ đến. Vòng rung trước mỗi chỗ rẽ, bạn không cần rút điện thoại ra khi đang đi đường.</p>
+      <p class="lead vi">Navigator đưa chỉ dẫn rẽ từng bước của Google Maps lên <b>Xiaomi Smart Band 10</b>: mũi tên, khoảng cách tới chỗ rẽ, tên đường, thời gian còn lại và giờ đến. Thiết bị rung trước mỗi chỗ rẽ, bạn không cần rút điện thoại ra khi đang đi đường.</p>
       <p class="lead en">Navigator puts Google Maps turn-by-turn directions on the <b>Xiaomi Smart Band 10</b>: arrow, distance to the turn, street name, time left and arrival time. The band vibrates before every turn, so your phone stays in your pocket.</p>
       <div class="cta">
         <a class="btn primary" id="dlBtn" href="https://github.com/minhngoc2512/bandnav/releases/latest">⬇ <span class="vi">Tải Navigator</span><span class="en">Download Navigator</span> <span id="ver"></span></a>
         <a class="btn" href="https://github.com/minhngoc2512/bandnav#cài-đặt"><span class="vi">Hướng dẫn cài đặt</span><span class="en">Setup guide</span></a>
         <a class="btn" href="https://t.me/miband_navigator" target="_blank" rel="noopener">💬 <span class="vi">Nhóm Telegram</span><span class="en">Telegram group</span></a>
       </div>
-      <div class="small vi">Android 8 trở lên · Google Maps · Gadgetbridge (Navigator tự cài bản cần thiết)</div>
-      <div class="small en">Android 8+ · Google Maps · Gadgetbridge (Navigator installs the build it needs)</div>
+      <div class="small vi">Android 8 trở lên · Google Maps · Không cần Gadgetbridge (từ bản 0.7.0)</div>
+      <div class="small en">Android 8+ · Google Maps · No Gadgetbridge needed (since 0.7.0)</div>
     </div>
     <div class="band-col">
       <div class="band" aria-label="Navigator on the band">
@@ -208,8 +212,8 @@
 <section id="features">
   <div class="wrap">
     <h2 class="vi">Tính năng</h2><h2 class="en">Features</h2>
-    <p class="sub vi">Một màn hình dẫn đường cố định trên vòng, cập nhật liên tục: không phải thông báo bật lên mỗi lần đổi chỉ dẫn.</p>
-    <p class="sub en">A dedicated navigation screen on the band that updates live: not a popup notification for every new instruction.</p>
+    <p class="sub vi">Một màn hình dẫn đường cố định trên thiết bị, cập nhật liên tục: không phải thông báo bật lên mỗi lần đổi chỉ dẫn. Tự mở khi bắt đầu chỉ đường, tự đóng khi tắt.</p>
+    <p class="sub en">A dedicated navigation screen on the band that updates live: not a popup notification for every new instruction. It opens when you start navigating and closes when you stop.</p>
     <div class="grid">
       <div class="card"><div class="ic">↱</div>
         <h3 class="vi">Mũi tên rõ ràng</h3><h3 class="en">Clear arrows</h3>
@@ -223,19 +227,26 @@
         <h3 class="vi">Tuỳ chỉnh hiển thị</h3><h3 class="en">Customisable</h3>
         <p class="vi">Cỡ mũi tên, cỡ tên đường theo từng pixel, màu nhấn, ẩn/hiện từng dòng, giữ màn hình sáng, có xem trước.</p>
         <p class="en">Arrow size, street-name size to the pixel, accent colour, show/hide each line, keep screen on, live preview.</p></div>
-      <div class="card"><div class="ic">🧭</div>
-        <h3 class="vi">Tự mở, tự đóng</h3><h3 class="en">Opens and closes itself</h3>
-        <p class="vi">Bắt đầu chỉ đường là vòng hiện màn hình dẫn đường; tắt chỉ đường thì app trên vòng tự đóng.</p>
-        <p class="en">Start navigating and the band shows the screen; stop and the band app closes.</p></div>
-      <div class="card"><div class="ic">🛠️</div>
-        <h3 class="vi">Thiết lập có hướng dẫn</h3><h3 class="en">Guided setup</h3>
-        <p class="vi">Ghép đôi một lần với Gỡ lỗi không dây của điện thoại, Navigator tự làm phần lớn các bước: lấy auth key, cấp quyền, cài app lên vòng.</p>
-        <p class="en">Pair once with the phone's Wireless debugging and Navigator does most steps for you: auth key, permissions, band app install.</p></div>
+      <div class="card"><div class="ic">🔗</div>
+        <h3 class="vi">Kết nối thẳng</h3><h3 class="en">Direct connection</h3>
+        <p class="vi">Navigator tự nối với thiết bị qua Bluetooth và tự nối lại khi mất kết nối. Đang dùng Gadgetbridge thì vẫn giữ được như cũ.</p>
+        <p class="en">Navigator connects to the band itself over Bluetooth and reconnects when the link drops. Already on Gadgetbridge? It keeps working.</p></div>
       <div class="card"><div class="ic">🔔</div>
-        <h3 class="vi">Báo bản mới</h3><h3 class="en">Update alerts</h3>
-        <p class="vi">App tự kiểm tra và báo ngay trên màn hình chính khi có bản mới, tải về bằng một chạm.</p>
-        <p class="en">The app checks for new versions and shows them on its main screen, one tap to download.</p></div>
+        <h3 class="vi">Thông báo và số đo</h3><h3 class="en">Notifications and live figures</h3>
+        <p class="vi">Gửi thông báo của những app bạn chọn lên thiết bị; xem pin, số bước, kcal và nhịp tim trực tiếp. Mặc định tắt, chỉ có khi kết nối thẳng.</p>
+        <p class="en">Send notifications from the apps you pick to the band; see battery, steps, kcal and live heart rate. Off by default, direct connection only.</p></div>
+      <div class="card"><div class="ic">🛠️</div>
+        <h3 class="vi">Thiết lập theo từng việc</h3><h3 class="en">Step-by-step setup</h3>
+        <p class="vi">Bốn việc, mỗi việc một màn hình. Navigator làm hộ phần lớn, kể cả cài app lên thiết bị.</p>
+        <p class="en">Four tasks, one screen each. Navigator does most of the work, including installing the band app.</p></div>
     </div>
+    <div class="shots">
+      <img src="assets/app-home.png" width="540" loading="lazy" alt="Navigator: Chỉ đường">
+      <img src="assets/app-screen.png" width="540" loading="lazy" alt="Navigator: Màn hình trên thiết bị">
+      <img src="assets/app-device.png" width="540" loading="lazy" alt="Navigator: Thiết bị">
+      <img src="assets/app-setup.png" width="540" loading="lazy" alt="Navigator: Thiết lập">
+    </div>
+    <p class="small vi">Ảnh minh hoạ, số liệu là ví dụ.</p><p class="small en">Illustrative screenshots with sample figures. The app is available in English.</p>
   </div>
 </section>
 
@@ -244,20 +255,23 @@
     <h2 class="vi">Cài đặt</h2><h2 class="en">Install</h2>
     <div class="req">
       <span>Android 8+</span><span>Xiaomi Smart Band 10</span><span>Google Maps</span>
-      <span class="vi">Vòng đã từng ghép với Mi Fitness</span><span class="en">Band previously paired with Mi Fitness</span>
+      <span class="vi">Thiết bị đã ghép với Mi Fitness trên điện thoại này</span><span class="en">Band paired with Mi Fitness on this phone</span>
     </div>
     <ol class="steps">
       <li><b class="vi">Tải và cài Navigator</b><b class="en">Download and install Navigator</b>
         <span class="vi">Tải file <code>BandNav-x.y.z.apk</code> ở trang <a href="https://github.com/minhngoc2512/bandnav/releases/latest">Releases</a>. Chrome/Play Protect cảnh báo thì chọn "Vẫn tải xuống" / "Cài đặt mà không quét".</span>
         <span class="en">Get <code>BandNav-x.y.z.apk</code> from <a href="https://github.com/minhngoc2512/bandnav/releases/latest">Releases</a>. If Chrome/Play Protect warns, choose "Download anyway" / "Install without scanning".</span></li>
-      <li><b class="vi">Ghép đôi thiết lập tự động (nên làm)</b><b class="en">Pair automatic setup (recommended)</b>
-        <span class="vi">Trong Navigator bấm Ghép đôi, bật Gỡ lỗi không dây và nhập mã 6 số qua thông báo. Làm một lần, Navigator sẽ tự làm hộ các bước sau. Cần Android 11 trở lên và <strong>điện thoại phải đang kết nối Wi-Fi</strong> khi thiết lập (Wi-Fi chỉ cần lúc này; khi đi đường chỉ dùng Bluetooth, 4G hay không có mạng đều được).</span>
-        <span class="en">In Navigator tap Pair, turn on Wireless debugging and enter the 6-digit code from the notification. Once only; Navigator then does the next steps for you. Needs Android 11+ and <strong>the phone must be on Wi-Fi</strong> during setup (only then; on the road it uses Bluetooth only, mobile data or no network is fine).</span></li>
-      <li><b class="vi">Làm theo phần Thiết lập trong app</b><b class="en">Follow the in-app Setup</b>
-        <span class="vi">Cài Gadgetbridge đã vá, lấy auth key, tắt Mi Fitness, ghép vòng trong Gadgetbridge, cấp quyền, cài app "Chỉ đường" lên vòng.</span>
-        <span class="en">Install the patched Gadgetbridge, get the auth key, turn off Mi Fitness, pair the band in Gadgetbridge, grant permissions, install the band app.</span></li>
+      <li><b class="vi">Chọn thiết bị và lấy khoá xác thực</b><b class="en">Choose the band and get its auth key</b>
+        <span class="vi">Navigator tự tìm khoá (cần Android 11 trở lên, ghép Gỡ lỗi không dây một lần qua Wi-Fi), hoặc lấy từ file log của Mi Fitness mà không cần bật gỡ lỗi, hoặc dán khoá bạn đã có. Khoá được mã hoá và chỉ lưu trên điện thoại.</span>
+        <span class="en">Navigator can find the key itself (Android 11+, pair Wireless debugging once over Wi-Fi), read it from a Mi Fitness log file with no debugging at all, or take a key you already have. The key is encrypted and stays on the phone.</span></li>
+      <li><b class="vi">Kết nối và cài app lên thiết bị</b><b class="en">Connect and install the band app</b>
+        <span class="vi">Tắt Mi Fitness rồi để Navigator kết nối và cài app "Chỉ đường". Trên máy <strong>Xiaomi, Redmi, POCO</strong> phải gỡ thêm dịch vụ Xiaomi Interconnectivity, việc này cần bật gỡ lỗi một lần, xong tắt được. Máy hãng khác không cần bước này (chưa thử trên máy thật).</span>
+        <span class="en">Turn off Mi Fitness, then let Navigator connect and install the band app. <strong>Xiaomi, Redmi and POCO</strong> phones must also remove the Xiaomi Interconnectivity service; that needs debugging once, and you can turn it off afterwards. Other makes do not need this step (not yet tested on a real phone).</span></li>
+      <li><b class="vi">Cho phép chạy nền</b><b class="en">Allow background use</b>
+        <span class="vi">Quyền đọc thông báo để lấy chỉ dẫn của Google Maps, Tự khởi chạy trên máy Xiaomi và không giới hạn pin.</span>
+        <span class="en">Notification access to read Google Maps' directions, Autostart on Xiaomi phones, and no battery limits.</span></li>
       <li><b class="vi">Bắt đầu chỉ đường trong Google Maps</b><b class="en">Start navigating in Google Maps</b>
-        <span class="vi">Vòng tự hiện màn hình dẫn đường. Đặt ngôn ngữ Google Maps là English (US) để nhận dạng chính xác nhất.</span>
+        <span class="vi">Thiết bị tự hiện màn hình dẫn đường. Đặt ngôn ngữ Google Maps là English (US) để nhận dạng chính xác nhất.</span>
         <span class="en">The band shows the navigation screen. Set Google Maps' language to English (US) for the best recognition.</span></li>
     </ol>
     <p class="small" style="margin-top:18px"><span class="vi">Hướng dẫn chi tiết và khắc phục sự cố:</span><span class="en">Full guide and troubleshooting (Vietnamese):</span> <a href="https://github.com/minhngoc2512/bandnav#cài-đặt">README</a></p>
@@ -270,12 +284,18 @@
     <details><summary><span class="vi">Có dùng được với Mi Band 9 hoặc 11 không?</span><span class="en">Does it work with Mi Band 9 or 11?</span></summary>
       <p class="vi">Navigator được làm và thử trên Smart Band 10. Band 9 dùng cùng giao thức nên nhiều khả năng chạy được nhưng chưa thử; Band 11 chưa rõ. Nếu bạn thử, hãy báo kết quả trong nhóm Telegram hoặc trang Issues.</p>
       <p class="en">Navigator is built and tested on the Smart Band 10. The Band 9 uses the same protocol and will probably work but is untested; the Band 11 is unknown. If you try it, please report in the Telegram group or on the Issues page.</p></details>
-    <details><summary><span class="vi">Tại sao cần Gadgetbridge? Có dùng song song với Mi Fitness được không?</span><span class="en">Why Gadgetbridge? Can I keep Mi Fitness?</span></summary>
-      <p class="vi">Mi Fitness không cho app khác gửi dữ liệu lên vòng; Gadgetbridge thì có. Vòng chỉ kết nối được với một app một lúc, nên khi dùng Navigator, Mi Fitness phải tắt.</p>
-      <p class="en">Mi Fitness does not let other apps send data to the band; Gadgetbridge does. The band connects to one app at a time, so Mi Fitness has to be off while using Navigator.</p></details>
-    <details><summary><span class="vi">Vòng không cập nhật khi chuyển sang app khác?</span><span class="en">The band stops updating when I switch apps?</span></summary>
-      <p class="vi">Từ bản 0.5.1, Navigator giữ thông báo "Navigator đang chạy" để HyperOS không đóng băng app. Trên máy Xiaomi kiểm tra thêm Tự khởi chạy của Navigator và Gadgetbridge (HyperOS tắt mục này sau mỗi lần cập nhật).</p>
-      <p class="en">Since 0.5.1, Navigator keeps a "Navigator is running" notification so HyperOS does not freeze it. On Xiaomi phones also check Autostart for Navigator and Gadgetbridge (HyperOS turns it off after every update).</p></details>
+    <details><summary><span class="vi">Tôi đang dùng Navigator với Gadgetbridge thì sao?</span><span class="en">I already use Navigator with Gadgetbridge. What changes?</span></summary>
+      <p class="vi">Không có gì thay đổi: cập nhật xong app vẫn chạy qua Gadgetbridge. Muốn bỏ Gadgetbridge thì vào Thiết bị → Cách kết nối với thiết bị → Trực tiếp, và đổi lại lúc nào cũng được.</p>
+      <p class="en">Nothing: after updating, the app keeps using Gadgetbridge. To drop it, open Device → Connection to the band → Direct. You can switch back at any time.</p></details>
+    <details><summary><span class="vi">Có dùng song song với Mi Fitness được không?</span><span class="en">Can I keep using Mi Fitness at the same time?</span></summary>
+      <p class="vi">Không. Mỗi lúc chỉ một app giữ được thiết bị, nên khi dùng Navigator thì Mi Fitness phải tắt. Navigator chưa có lịch sử vận động và giấc ngủ; cần phần đó thì dùng Gadgetbridge làm cách kết nối.</p>
+      <p class="en">No. Only one app can hold the band at a time, so Mi Fitness has to be off while you use Navigator. Navigator has no activity or sleep history yet; if you need that, connect through Gadgetbridge.</p></details>
+    <details><summary><span class="vi">Khoá xác thực và số đo của tôi có bị gửi đi không?</span><span class="en">Are my auth key and health figures sent anywhere?</span></summary>
+      <p class="vi">Không. Khoá được mã hoá trên điện thoại. Số bước và nhịp tim chỉ hiện khi bạn bật, không lưu và không gửi đi. Thống kê ẩn danh của app không chứa các dữ liệu này và tắt được trong Cài đặt.</p>
+      <p class="en">No. The key is encrypted on the phone. Steps and heart rate show only when you turn them on, and are neither stored nor sent. The anonymous usage statistics contain none of this and can be turned off in Settings.</p></details>
+    <details><summary><span class="vi">Không cập nhật khi chuyển sang app khác?</span><span class="en">It stops updating when I switch apps?</span></summary>
+      <p class="vi">Trên máy Xiaomi kiểm tra Tự khởi chạy của Navigator: HyperOS tắt mục này sau mỗi lần cập nhật app, hãy mở Navigator một lần sau khi cập nhật.</p>
+      <p class="en">On Xiaomi phones check Autostart for Navigator: HyperOS turns it off after every app update, so open Navigator once after updating.</p></details>
   </div>
 </section>
 

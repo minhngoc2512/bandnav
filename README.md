@@ -3,41 +3,83 @@
 # Navigator for Xiaomi Band: chỉ đường Google Maps trên Xiaomi Smart Band 10
 
 Navigator hiện chỉ dẫn rẽ từng bước của Google Maps lên **Xiaomi Smart Band 10** thành một màn hình dẫn đường cố định:
-mũi tên, khoảng cách tới chỗ rẽ, tên đường, thời gian/quãng đường còn lại, giờ đến. Vòng rung trước mỗi chỗ rẽ.
+mũi tên, khoảng cách tới chỗ rẽ, tên đường, thời gian/quãng đường còn lại, giờ đến. Thiết bị rung trước mỗi chỗ rẽ.
+Từ bản 0.7.0, Navigator **kết nối thẳng với thiết bị, không cần Gadgetbridge**.
 
-*Google Maps turn-by-turn directions on the Xiaomi Smart Band 10, through Gadgetbridge. App UI in English and Vietnamese.*
+*Google Maps turn-by-turn directions on the Xiaomi Smart Band 10. Since 0.7.0 Navigator connects to the band directly; Gadgetbridge is optional. App UI in English and Vietnamese.*
 
 🌐 Trang giới thiệu: **https://minhngoc2512.github.io/bandnav/** · 💬 Nhóm Telegram: **[t.me/miband_navigator](https://t.me/miband_navigator)** · ☕ [Ủng hộ tác giả](#ủng-hộ--buy-me-a-coffee)
 
 ## Tính năng
 
-- Màn hình dẫn đường cập nhật liên tục trên vòng (không phải thông báo bật lên mỗi lần đổi chỉ dẫn).
+- Màn hình dẫn đường cập nhật liên tục trên thiết bị (không phải thông báo bật lên mỗi lần đổi chỉ dẫn).
 - Rung 1/2/3 nhịp khi còn 200/100/50 m tới chỗ rẽ (chỉnh được), nhịp ngắn hoặc dài.
-- Tuỳ chỉnh cỡ mũi tên và chữ, màu nhấn, ẩn/hiện từng dòng, giữ màn hình vòng sáng; có xem trước.
-- Tự đóng app trên vòng khi tắt chỉ đường.
-- Trình hướng dẫn thiết lập từng bước, tự làm hộ phần lớn các bước.
+- Tuỳ chỉnh cỡ mũi tên và chữ, màu nhấn, ẩn/hiện từng dòng, giữ màn hình sáng; hình xem trước đứng yên khi chỉnh.
+- Tự mở khi bắt đầu chỉ đường, tự đóng khi tắt.
+- Tự kết nối lại khi thiết bị ra khỏi tầm rồi quay về.
+- Chế độ Trực tiếp có thêm: gửi thông báo của những app bạn chọn lên thiết bị, xem pin, số bước, kcal và nhịp tim trực tiếp
+  (hai phần thông báo và số đo mặc định tắt; số đo không được lưu).
+- Thiết lập chia thành từng việc, tự làm hộ phần lớn các bước.
+
+<p>
+<img src="assets/app-home.png" width="200" alt="Màn hình Chỉ đường">
+<img src="assets/app-screen.png" width="200" alt="Tuỳ chỉnh màn hình trên thiết bị">
+<img src="assets/app-device.png" width="200" alt="Thiết bị: số bước, nhịp tim">
+<img src="assets/app-setup.png" width="200" alt="Thiết lập theo từng việc">
+</p>
+
+*Ảnh minh hoạ, số liệu là ví dụ.*
 
 ## Cài đặt
 
-**Cần:** điện thoại Android 8 trở lên, Xiaomi Smart Band 10 đã từng ghép với Mi Fitness (để lấy auth key), Google Maps,
-và Gadgetbridge bản dành riêng cho Navigator (app tự tải và cài ở bước 2).
+**Cần:** điện thoại Android 8 trở lên, Google Maps, và Xiaomi Smart Band 10 đã ghép với Mi Fitness trên chính điện thoại này
+(để lấy auth key).
 
 1. Tải **Navigator** ở trang [Releases](https://github.com/minhngoc2512/bandnav/releases) (`BandNav-x.y.z.apk`) và cài.
    Không cần tắt Play Protect: Chrome báo "Tệp có thể gây hại" → **Vẫn tải xuống**; Play Protect báo "Nên quét ứng dụng"
-   → **Chi tiết khác → Cài đặt mà không quét** (hoặc Quét ứng dụng). Trên Xiaomi, HyperOS tắt **Tự khởi chạy** mỗi lần cập nhật:
-   mở Navigator một lần sau khi cập nhật. Nếu đã [ghép đôi thiết lập tự động](#thiết-lập-tự-động-không-cần-shizuku), Navigator tự bật
-   lại; nếu không, bấm nút ở bước Tự khởi chạy.
-2. Mở Navigator. Nên [ghép đôi thiết lập tự động](#thiết-lập-tự-động-không-cần-shizuku) trước, rồi làm theo phần **Thiết lập**:
-   1. **Cài Gadgetbridge**: app tự tải bản đã vá ([gb-2026.11.1-bandnav](https://github.com/minhngoc2512/bandnav/releases/tag/gb-2026.11.1-bandnav)).
-      Nếu đang dùng Gadgetbridge của F-Droid: xuất dữ liệu (Data management → Export zip), gỡ, cài bản vá rồi nhập lại.
-   2. **Lấy auth key** từ log của Mi Fitness (cần thiết lập tự động), hiện dạng che, có nút Sao chép.
-   3. **Tắt Mi Fitness** (và trên máy Xiaomi: **dừng Xiaomi Interconnectivity**), vì chúng giữ kênh Bluetooth của vòng.
-   4. **Ghép vòng trong Gadgetbridge** bằng auth key, rồi **chọn vòng** trong Navigator.
-   5. Cho phép đọc thông báo; trong Gadgetbridge bật *Allow messages to watch apps*, *Bluetooth Intent API* (để Navigator
-      kết nối lại vòng khi bị ngắt) và tắt chỉ đường Google Maps có sẵn.
-   6. Trên máy Xiaomi: **cho phép Tự khởi chạy** cho Navigator và Gadgetbridge.
-   7. **Cài app "Chỉ đường" lên vòng** (đóng gói sẵn trong Navigator), cho Navigator và Gadgetbridge chạy nền không hạn chế.
-3. Bắt đầu chỉ đường trong Google Maps, vòng tự hiện màn hình dẫn đường.
+   → **Chi tiết khác → Cài đặt mà không quét** (hoặc Quét ứng dụng).
+2. Mở Navigator, làm lần lượt 4 việc:
+   1. **Chọn thiết bị** trong danh sách đã ghép đôi Bluetooth.
+   2. **Lấy khoá xác thực** (auth key), một trong ba cách:
+      - **Để Navigator tự tìm**: cần [thiết lập tự động](#thiết-lập-tự-động-không-cần-shizuku). Nên dùng trên máy Xiaomi.
+      - **Lấy từ file log Mi Fitness**: không cần gỡ lỗi hay máy tính, xem [bên dưới](#lấy-khoá-từ-file-log-mi-fitness).
+      - **Tôi đã có khoá**: dán 32 ký tự.
+   3. **Kết nối và cài app lên thiết bị**: tắt Mi Fitness vì nó giữ kết nối của thiết bị, rồi Navigator tự kết nối và cài app
+      "Chỉ đường" lên thiết bị. Trên **máy Xiaomi, Redmi, POCO** còn phải gỡ dịch vụ **Xiaomi Interconnectivity**; việc này
+      bắt buộc dùng thiết lập tự động (bật gỡ lỗi một lần).
+      Máy hãng khác không có dịch vụ này nên không cần bật gỡ lỗi (chưa thử trên máy thật, mong bạn báo kết quả).
+   4. **Cho phép chạy nền**: đọc thông báo, Tự khởi chạy (máy Xiaomi), không giới hạn pin.
+3. Bắt đầu chỉ đường trong Google Maps, thiết bị tự hiện màn hình dẫn đường.
+
+Khoá xác thực được mã hoá, chỉ lưu trên điện thoại và xoá được trong mục **Thiết bị → Khoá xác thực**. Đừng gửi khoá cho ai.
+
+Trên Xiaomi, HyperOS tắt **Tự khởi chạy** mỗi lần cập nhật app: mở Navigator một lần sau khi cập nhật. Nếu đã ghép đôi thiết lập
+tự động, Navigator tự bật lại; nếu không, bấm nút ở bước Tự khởi chạy.
+
+### Lấy khoá từ file log Mi Fitness
+
+Đã thử với Mi Fitness 3.60.0i; bản khác có thể khác.
+
+1. Mở Mi Fitness → **Hồ sơ → Giới thiệu ứng dụng này**, chạm vào logo 10 lần, bấm **OK**. Một file zip được lưu trong
+   `Download/wearablelog`.
+2. Trong Navigator, ở việc **Lấy khoá xác thực**, chọn **Lấy từ file log Mi Fitness → Chọn file** và chọn file zip mới nhất.
+3. Navigator báo tìm thấy khoá → **Lưu và kết nối**.
+4. **Xoá file zip**, vì trong đó có khoá. Không gửi file này cho ai. Navigator chỉ đọc file trên máy, không gửi đi.
+
+### Đang dùng Navigator với Gadgetbridge
+
+Cập nhật lên 0.7.0 thì mọi thứ vẫn chạy qua Gadgetbridge như trước, không phải thiết lập lại.
+
+Muốn chuyển sang kết nối trực tiếp:
+1. Trong Gadgetbridge: ngắt thiết bị và tắt tự động kết nối lại (hoặc gỡ Gadgetbridge sau khi đã xuất dữ liệu). Chỉ một app giữ
+   được thiết bị mỗi lúc.
+2. Trong Navigator: **Thiết bị → Cách kết nối với thiết bị → Trực tiếp**, rồi làm các việc còn thiếu.
+
+Chuyển lại bất cứ lúc nào, cũng ở mục đó. Khi kết nối trực tiếp, Gadgetbridge không đồng bộ được dữ liệu vận động và giấc ngủ;
+Navigator chưa có phần lịch sử sức khoẻ.
+
+Chế độ Gadgetbridge cần [bản Gadgetbridge đã vá](https://github.com/minhngoc2512/bandnav/releases/tag/gb-2026.11.1-bandnav)
+(Navigator tự tải), bật *Allow messages to watch apps* và *Bluetooth Intent API* trong đó.
 
 ### Thiết lập tự động (không cần Shizuku)
 
@@ -48,40 +90,42 @@ Ghép đôi một lần để Navigator tự làm hộ các bước thiết lậ
 1. Bật **Tuỳ chọn nhà phát triển**: Cài đặt → Giới thiệu điện thoại → chạm 7 lần vào phiên bản HĐH (Xiaomi: "Phiên bản HyperOS").
    Trên Xiaomi bật thêm **Gỡ lỗi USB (Cài đặt bảo mật)** trong Tuỳ chọn nhà phát triển (cần SIM và tài khoản Mi), thiếu
    mục này thì không cấp quyền được.
-2. Trong Navigator, khung **Thiết lập tự động** → bấm **Ghép đôi**. Navigator hiện thông báo "Ghép đôi Navigator" và mở
+2. Trong Navigator, ở việc **Lấy khoá xác thực** chọn **Để Navigator tự tìm** → bấm **Ghép đôi**. Navigator hiện thông báo "Ghép đôi Navigator" và mở
    Tuỳ chọn nhà phát triển (Android 13+ sẽ hỏi quyền hiện thông báo: cho phép rồi bấm Ghép đôi lần nữa).
 3. Bật **Gỡ lỗi không dây** (trên Xiaomi tên là **Gỡ lỗi qua Wi-Fi**), bấm vào tên mục đó, chọn
    **Ghép nối thiết bị bằng mã ghép nối**. Hộp thoại hiện mã 6 số.
 4. Giữ nguyên hộp thoại, kéo thanh thông báo xuống, ở thông báo của Navigator bấm **Nhập mã**, gõ mã rồi bấm gửi.
    (Hộp thoại sẽ đóng nếu rời khỏi màn hình Cài đặt, nên phải nhập mã qua thông báo.)
 5. Thông báo đổi thành "Đã ghép đôi Navigator"; trong danh sách thiết bị đã ghép nối có `BandNav@<tên máy>`.
-   Quay lại Navigator: khung Thiết lập tự động báo đã ghép đôi, các bước có nhãn **Tự động** có nút làm hộ.
+   Quay lại Navigator và làm tiếp: giờ app tự tìm khoá, tắt Mi Fitness và cấp quyền được.
 
 **Sau khi ghép đôi:** có thể tắt Gỡ lỗi USB và Gỡ lỗi không dây (nhiều app ngân hàng không chạy khi đang bật gỡ lỗi),
 nhưng giữ **Tuỳ chọn nhà phát triển** bật. Nút **Huỷ ghép đôi** gỡ ghép đôi bất cứ lúc nào.
 
-**Android 8–10:** dùng [Shizuku](https://shizuku.rikka.app/), bấm "Hoặc dùng Shizuku" trong khung Thiết lập tự động để xem cách bật.
+**Android 8–10:** dùng [Shizuku](https://shizuku.rikka.app/), bấm "Hoặc dùng Shizuku" dưới phần hướng dẫn ghép đôi để xem cách bật.
 
 ### Khắc phục sự cố
 
-- **Gadgetbridge treo ở "Connecting"**: Mi Fitness hoặc Xiaomi Interconnectivity (`mi_connect_service`) đang giữ kênh Bluetooth, xem bước 3.
+- **"Chưa nối được với thiết bị"** hoặc kết nối rồi đứt liên tục: app khác đang giữ thiết bị. Trên máy Xiaomi thường là Xiaomi
+  Interconnectivity (`mi_connect_service`): làm bước gỡ nó trong Navigator. Ngoài ra là Gadgetbridge (ngắt thiết bị, tắt tự kết
+  nối lại) hoặc Mi Fitness (tắt hoặc gỡ, sau khi đã lấy khoá). Thiết bị ở quá xa cũng báo giống vậy.
+- **"Sai khoá xác thực"**: ghép lại thiết bị với Mi Fitness sẽ tạo khoá mới. Lấy khoá mới trong **Thiết bị → Khoá xác thực**.
+- **Gadgetbridge treo ở "Connecting"** (chế độ Gadgetbridge): Mi Fitness hoặc Xiaomi Interconnectivity đang giữ thiết bị.
 - **Ghép đôi báo "Mã sai hoặc hộp thoại đã đóng"**: mở lại *Ghép nối thiết bị bằng mã ghép nối* (mỗi lần mở là mã mới) và
   nhập mã qua thông báo khi hộp thoại vẫn đang hiện. Báo "không thấy hộp thoại ghép nối": hộp thoại mã ghép nối phải đang
   mở, và máy phải đang kết nối Wi-Fi.
 - **Thiết lập tự động báo "Cần kết nối Wi-Fi" / "Gỡ lỗi không dây đang tắt"**: kết nối Wi-Fi; kiểm tra Tuỳ chọn nhà phát
   triển còn bật (tắt nó thì Android tắt luôn Gỡ lỗi không dây).
 - **Android không cho bật quyền đọc thông báo** (app cài từ file): Cài đặt → Ứng dụng → Navigator → ⋮ → Cho phép cài đặt bị hạn chế.
-- **Vòng mất kết nối với Gadgetbridge**: Navigator hiện cảnh báo (trong app và thông báo khi đang chỉ đường), tự nhờ
-  Gadgetbridge kết nối lại, và có nút **Kết nối lại**. Việc này cần bật *Bluetooth Intent API* trong Gadgetbridge
-  (Cài đặt → Tuỳ chọn cho nhà phát triển → Intent API). Hoặc mở Gadgetbridge và chạm vào vòng.
-- **Vòng không hiện gì khi chỉ đường**: trên máy Xiaomi kiểm tra **Tự khởi chạy** của Navigator (Bảo mật → Tự khởi chạy, hoặc
-  bước "Cho phép Tự khởi chạy" trong app).
-  Kiểm tra thêm *Allow messages to watch apps* trong Gadgetbridge và Gadgetbridge là bản đã vá.
+- **Không hiện gì khi chỉ đường**: bấm **Hiện thử trên thiết bị** ở mục Chỉ đường. Trên máy Xiaomi kiểm tra **Tự khởi chạy** của
+  Navigator. Ở chế độ Gadgetbridge kiểm tra thêm *Allow messages to watch apps* và Gadgetbridge là bản đã vá.
+- **Báo lỗi**: gửi kèm **Thiết bị → Nhật ký kỹ thuật** (không chứa khoá, địa chỉ hay nội dung thông báo).
 
 ## Thống kê sử dụng
 
 Từ bản 0.6.0, app gửi thống kê sử dụng ẩn danh qua Firebase Analytics (Google): số lượt mở app, số lần chỉ đường và
-thời lượng, phiên bản app, dòng máy, quốc gia. Không gửi lộ trình, vị trí chính xác, auth key hay ID quảng cáo.
+thời lượng, phiên bản app, cách kết nối, bước thiết lập đã xong, dòng máy, quốc gia. Không gửi lộ trình, vị trí chính xác, auth key,
+nội dung thông báo, số bước, nhịp tim hay ID quảng cáo.
 Tắt được trong menu ⋮ → **Cài đặt** → *Gửi thống kê sử dụng ẩn danh*.
 
 ## Hỏi đáp, báo lỗi
@@ -103,7 +147,7 @@ app (VietQR / Napas 247).*
 
 ## Giấy phép
 
-**Navigator for Xiaomi Band** (trước đây là BandNav) và app "Chỉ đường" trên vòng: phần mềm miễn phí, © 2026 Minh Ngoc. Được tự do tải, cài và dùng; không được bán
+**Navigator for Xiaomi Band** (trước đây là BandNav) và app "Chỉ đường" trên thiết bị: phần mềm miễn phí, © 2026 Minh Ngoc. Được tự do tải, cài và dùng; không được bán
 lại. (Các bản đến 0.5.2 được phát hành theo AGPL-3.0.)
 
 **Gadgetbridge đã vá** (`Gadgetbridge-*-bandnav.apk`): Gadgetbridge © các tác giả Gadgetbridge, giấy phép
