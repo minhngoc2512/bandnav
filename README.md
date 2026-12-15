@@ -44,9 +44,9 @@ Từ bản 0.7.0, Navigator **kết nối thẳng với thiết bị, không c�
       - **Để Navigator tự tìm**: cần [thiết lập tự động](#thiết-lập-tự-động-không-cần-shizuku). Nên dùng trên máy Xiaomi.
       - **Lấy từ file log Mi Fitness**: không cần gỡ lỗi hay máy tính, xem [bên dưới](#lấy-khoá-từ-file-log-mi-fitness).
       - **Tôi đã có khoá**: dán 32 ký tự.
-   3. **Kết nối và cài app lên thiết bị**: tắt Mi Fitness vì nó giữ kết nối của thiết bị, rồi Navigator tự kết nối và cài app
-      "Chỉ đường" lên thiết bị. Trên **máy Xiaomi, Redmi, POCO** còn phải gỡ dịch vụ **Xiaomi Interconnectivity**; việc này
-      bắt buộc dùng thiết lập tự động (bật gỡ lỗi một lần).
+   3. **Kết nối và cài app lên thiết bị**: [tắt hẳn Mi Fitness](#tắt-hẳn-mi-fitness), kể cả chạy nền, vì nó giữ kết nối của thiết bị, rồi Navigator tự kết nối và cài app
+      "Chỉ đường" lên thiết bị. Trên **máy Xiaomi, Redmi, POCO** còn **bắt buộc** gỡ dịch vụ
+      [Xiaomi Interconnectivity](#máy-xiaomi-redmi-poco-gỡ-xiaomi-interconnectivity) (cần bật gỡ lỗi một lần).
       Máy hãng khác không có dịch vụ này nên không cần bật gỡ lỗi (chưa thử trên máy thật, mong bạn báo kết quả).
    4. **Cho phép chạy nền**: đọc thông báo, Tự khởi chạy (máy Xiaomi), không giới hạn pin.
 3. Bắt đầu chỉ đường trong Google Maps, thiết bị tự hiện màn hình dẫn đường.
@@ -66,6 +66,28 @@ tự động, Navigator tự bật lại; nếu không, bấm nút ở bước T
 3. Navigator báo tìm thấy khoá → **Lưu và kết nối**.
 4. **Xoá file zip**, vì trong đó có khoá. Không gửi file này cho ai. Navigator chỉ đọc file trên máy, không gửi đi.
 
+### Tắt hẳn Mi Fitness
+
+Làm **sau khi đã lấy khoá xác thực**. Chỉ vuốt tắt app là chưa đủ: Mi Fitness tự chạy lại và giữ thiết bị.
+
+- **Đã bật thiết lập tự động**: bấm **Tắt** ở bước *Tắt Mi Fitness* trong Navigator. Không mất dữ liệu, bật lại được ở chính bước đó.
+- **Làm tay**: Cài đặt → Ứng dụng → Mi Fitness → **Buộc dừng**, tắt **Tự khởi chạy**, và trong phần Quyền không cho phép
+  **Thiết bị ở gần** (nếu máy có các mục này). Vẫn không kết nối được thì gỡ Mi Fitness; gỡ sẽ xoá luôn log chứa khoá.
+
+### Máy Xiaomi, Redmi, POCO: gỡ Xiaomi Interconnectivity
+
+Bắt buộc khi kết nối thẳng. Máy có sẵn dịch vụ Xiaomi Interconnectivity (`mi_connect_service`); nó giành kênh kết nối nên Navigator
+vừa nối được đã bị ngắt. Máy hãng khác không có dịch vụ này.
+
+1. Ghép đôi [thiết lập tự động](#thiết-lập-tự-động-không-cần-shizuku), nhớ bật **Gỡ lỗi USB (Cài đặt bảo mật)**.
+2. Trong Navigator, ở bước **Tắt Xiaomi Interconnectivity**, bấm **Gỡ… → Gỡ**. Xong có thể tắt gỡ lỗi.
+
+Cần biết:
+- **Buộc dừng** trong Cài đặt không đủ, dịch vụ sẽ tự chạy lại.
+- Gỡ xong sẽ mất các tính năng liên kết của Xiaomi: Mi Share, chia sẻ điện thoại với máy tính/máy tính bảng, một số kiểu truyền
+  màn hình. Khôi phục được trong Navigator.
+- Cập nhật HyperOS có thể đưa dịch vụ trở lại. Nếu Navigator báo *Xiaomi Interconnectivity đang bật* thì gỡ lại lần nữa.
+
 ### Đang dùng Navigator với Gadgetbridge
 
 Cập nhật lên 0.7.0 thì mọi thứ vẫn chạy qua Gadgetbridge như trước, không phải thiết lập lại.
@@ -74,6 +96,7 @@ Muốn chuyển sang kết nối trực tiếp:
 1. Trong Gadgetbridge: ngắt thiết bị và tắt tự động kết nối lại (hoặc gỡ Gadgetbridge sau khi đã xuất dữ liệu). Chỉ một app giữ
    được thiết bị mỗi lúc.
 2. Trong Navigator: **Thiết bị → Cách kết nối với thiết bị → Trực tiếp**, rồi làm các việc còn thiếu.
+   Vẫn giữ Mi Fitness ở trạng thái tắt.
 
 Chuyển lại bất cứ lúc nào, cũng ở mục đó. Khi kết nối trực tiếp, Gadgetbridge không đồng bộ được dữ liệu vận động và giấc ngủ;
 Navigator chưa có phần lịch sử sức khoẻ.
