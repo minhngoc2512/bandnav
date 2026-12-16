@@ -80,6 +80,18 @@
   .shots img { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
   @media (max-width: 860px) { .shots { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; } .shots img { flex: 0 0 220px; width: 220px; scroll-snap-align: start; } }
 
+  .inmap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .inmap h2 { margin-top: 14px; }
+  .points { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 16px; }
+  .points li { padding-left: 16px; border-left: 3px solid var(--accent2); }
+  .points b { display: block; }
+  .points span { color: var(--muted); font-size: 15px; }
+  .phones { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .phones img { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+  .phones p { grid-column: 1 / -1; margin: 0; }
+  html[lang="vi"] .points .en, html[lang="en"] .points .vi { display: none; }
+  @media (max-width: 860px) { .inmap { grid-template-columns: minmax(0, 1fr); gap: 26px; } .phones { gap: 10px; } }
+
   .flow { display: flex; align-items: stretch; gap: 10px; flex-wrap: wrap; }
   .flow .node { flex: 1 1 180px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
   .flow .node b { display: block; font-size: 17px; }
@@ -176,6 +188,7 @@
     <a class="brand" href="#"><img src="icon.png" alt="">Navigator<span class="brand-tail">&nbsp;for Xiaomi Band</span></a>
     <nav>
       <a class="hide-sm" href="#features"><span class="vi">Tính năng</span><span class="en">Features</span></a>
+      <a class="hide-sm" href="#map"><span class="vi">Bản đồ</span><span class="en">Map</span></a>
       <a class="hide-sm" href="#install"><span class="vi">Cài đặt</span><span class="en">Install</span></a>
       <a class="hide-sm" href="#faq">FAQ</a>
       <a class="nav-tg" href="https://t.me/miband_navigator" target="_blank" rel="noopener">💬 Telegram</a>
@@ -247,15 +260,39 @@
     </div>
     <div class="shots">
       <img src="assets/app-home.png" width="540" height="1133" loading="lazy" alt="Navigator: Tab Chỉ đường">
-      <img src="assets/app-map.png" width="540" height="1133" loading="lazy" alt="Navigator: Chọn cung đường trên bản đồ trong app">
-      <img src="assets/app-ride.png" width="540" height="1133" loading="lazy" alt="Navigator: Đang chỉ đường bằng bản đồ trong app">
       <img src="assets/app-screen.png" width="540" height="1133" loading="lazy" alt="Navigator: Tuỳ chỉnh màn hình trên thiết bị">
       <img src="assets/app-device.png" width="540" height="1133" loading="lazy" alt="Navigator: Thiết bị: số bước, nhịp tim">
-      <img src="assets/app-settings.png" width="540" height="1133" loading="lazy" alt="Navigator: Trang Cài đặt">
-      <img src="assets/app-key.png" width="540" height="1133" loading="lazy" alt="Navigator: Hướng dẫn lấy khoá từ Mi Fitness">
       <img src="assets/app-setup.png" width="540" height="1133" loading="lazy" alt="Navigator: Thiết lập theo từng việc">
     </div>
-    <p class="small vi">Ảnh minh hoạ, số liệu là ví dụ. Bản đồ: OpenFreeMap © OpenMapTiles, dữ liệu từ <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p><p class="small en">Illustrative screenshots with sample figures. The app is available in English. Map: OpenFreeMap © OpenMapTiles, data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p>
+    <p class="small vi">Ảnh minh hoạ, số liệu là ví dụ.</p><p class="small en">Illustrative screenshots with sample figures. The app is available in English.</p>
+  </div>
+</section>
+
+<section id="map" class="alt">
+  <div class="wrap inmap">
+    <div>
+      <span class="eyebrow"><span class="vi">Mới từ bản 0.8.0</span><span class="en">New in 0.8.0</span></span>
+      <h2 class="vi">Bản đồ trong app</h2><h2 class="en">In-app map</h2>
+      <p class="sub vi">Tìm đường và đi ngay trong Navigator, không cần mở Google Maps.</p>
+      <p class="sub en">Find your way and ride with Navigator alone, without opening Google Maps.</p>
+      <ul class="points">
+        <li><b class="vi">Chọn cung đường</b><b class="en">Choose your route</b>
+          <span class="vi">Tìm nơi đến, xem tối đa 3 cung đường kèm thời gian và số km, cho xe máy hoặc ô tô. Xe máy không bị dẫn vào cao tốc.</span><span class="en">Search for a place and compare up to 3 routes with time and distance, for motorbike or car. Motorbikes are kept off motorways.</span></li>
+        <li><b class="vi">Dẫn từng chỗ rẽ</b><b class="en">Turn by turn</b>
+          <span class="vi">Bản đồ chạy theo bạn và tự tìm lại đường khi đi lệch. Chuyển sang app khác thì bản đồ thu thành cửa sổ nhỏ.</span><span class="en">The map follows you and finds a new way when you leave the route. Switch to another app and it shrinks to a small window.</span></li>
+        <li><b class="vi">Thiết bị hiện theo ý bạn</b><b class="en">The band shows what you want</b>
+          <span class="vi">Mũi tên, hoặc Thông minh: thêm ảnh bản đồ khi còn khoảng 300 m tới chỗ rẽ. Chế độ Bản đồ suốt đường đang thử nghiệm và có thể làm thiết bị khởi động lại.</span><span class="en">Arrows, or Smart: adds a map picture about 300 m before a turn. A mode with the map all the way is experimental and may restart the band.</span></li>
+        <li><b class="vi">Vẫn dùng được Google Maps</b><b class="en">Google Maps still works</b>
+          <span class="vi">Khi gõ nơi đến, bấm một lần là tìm chỗ đó trong Google Maps. Chỉ đường bên nào thì thiết bị hiện bên đó.</span><span class="en">While typing a destination, one tap looks for it in Google Maps. Whichever app guides you, the band shows it.</span></li>
+      </ul>
+      <p class="small vi">Tính năng còn mới và không có dữ liệu kẹt xe: thời gian chỉ là ước tính, hãy luôn theo biển báo. Cần quyền vị trí và kết nối mạng để tìm đường.</p>
+      <p class="small en">This is new and knows no traffic jams: times are estimates, and road signs always come first. It needs the location permission, and internet to find a route.</p>
+    </div>
+    <div class="phones">
+      <img src="assets/app-map.png" width="540" height="1133" loading="lazy" alt="Navigator: Chọn cung đường trên bản đồ trong app">
+      <img src="assets/app-ride.png" width="540" height="1133" loading="lazy" alt="Navigator: Đang chỉ đường bằng bản đồ trong app">
+      <p class="small"><span class="vi">Bản đồ: OpenFreeMap © OpenMapTiles, dữ liệu từ</span><span class="en">Map: OpenFreeMap © OpenMapTiles, data from</span> <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
+    </div>
   </div>
 </section>
 
@@ -307,7 +344,7 @@
       <p class="vi">Navigator được làm và thử trên Smart Band 10. Band 9 dùng cùng giao thức nên nhiều khả năng chạy được nhưng chưa thử; Band 11 chưa rõ. Nếu bạn thử, hãy báo kết quả trong nhóm Telegram hoặc trang Issues.</p>
       <p class="en">Navigator is built and tested on the Smart Band 10. The Band 9 uses the same protocol and will probably work but is untested; the Band 11 is unknown. If you try it, please report in the Telegram group or on the Issues page.</p></details>
     <details><summary><span class="vi">Tôi đang dùng Navigator với Gadgetbridge thì sao?</span><span class="en">I already use Navigator with Gadgetbridge. What changes?</span></summary>
-      <p class="vi">Không có gì thay đổi: cập nhật xong app vẫn chạy qua Gadgetbridge. Muốn bỏ Gadgetbridge thì vào Thiết bị → Cách kết nối với thiết bị → Trực tiếp, và đổi lại lúc nào cũng được.</p>
+      <p class="vi">Không có gì thay đổi: cập nhật xong app vẫn chạy qua Gadgetbridge. Muốn bỏ Gadgetbridge thì vào Thiết bị → Cách kết nối → Trực tiếp, và đổi lại lúc nào cũng được.</p>
       <p class="en">Nothing: after updating, the app keeps using Gadgetbridge. To drop it, open Device → Connection to the band → Direct. You can switch back at any time.</p></details>
     <details><summary><span class="vi">Có dùng song song với Mi Fitness được không?</span><span class="en">Can I keep using Mi Fitness at the same time?</span></summary>
       <p class="vi">Không. Mỗi lúc chỉ một app giữ được thiết bị, nên khi dùng Navigator thì Mi Fitness phải tắt. Navigator chưa có lịch sử vận động và giấc ngủ; cần phần đó thì dùng Gadgetbridge làm cách kết nối.</p>
@@ -321,6 +358,9 @@
     <details><summary><span class="vi">Khoá xác thực và số đo của tôi có bị gửi đi không?</span><span class="en">Are my auth key and health figures sent anywhere?</span></summary>
       <p class="vi">Không. Khoá được mã hoá trên điện thoại. Số bước và nhịp tim chỉ hiện khi bạn bật, không lưu và không gửi đi. Thống kê ẩn danh của app không chứa các dữ liệu này và tắt được trong Cài đặt.</p>
       <p class="en">No. The key is encrypted on the phone. Steps and heart rate show only when you turn them on, and are neither stored nor sent. The anonymous usage statistics contain none of this and can be turned off in Settings.</p></details>
+    <details><summary><span class="vi">Bản đồ trong app gửi những gì ra ngoài?</span><span class="en">What does the in-app map send?</span></summary>
+      <p class="vi">Chỉ khi bạn dùng bản đồ trong app: vùng bản đồ đang xem (OpenFreeMap), từ khoá tìm kiếm kèm vị trí làm tròn khoảng 1 km (Photon), điểm đi, điểm đến và loại xe (FOSSGIS). Nơi gần đây chỉ lưu trên máy và xoá được. Nếu chỉ dùng Google Maps thì không cần cấp quyền vị trí.</p>
+      <p class="en">Only while you use it: the map area you are looking at (OpenFreeMap), search words with your position rounded to about 1 km (Photon), and start, destination and vehicle (FOSSGIS). Recent places stay on the phone and can be deleted. With Google Maps only, no location permission is needed.</p></details>
     <details><summary><span class="vi">Google Maps đang chỉ đường mà thiết bị không hiện gì?</span><span class="en">Google Maps is navigating but the band shows nothing?</span></summary>
       <p class="vi">Cập nhật Navigator lên 0.7.1 trở lên: bản cũ không đọc được khi Google Maps bật Cập nhật trực tiếp. Sau đó kiểm tra bạn đã nhấn Bắt đầu trong Maps, và thanh thông báo của điện thoại có thông báo chỉ đường của Maps. Vẫn chưa được thì dừng chỉ đường rồi bắt đầu lại.</p>
       <p class="en">Update Navigator to 0.7.1 or later: older versions cannot read directions while Live Updates are on for Google Maps. Then check that you tapped Start in Maps and that your phone shows the Maps navigation notification. If it still fails, stop navigation and start it again.</p></details>
