@@ -15,6 +15,8 @@ Từ bản 0.7.0, Navigator **kết nối thẳng với thiết bị, không c�
 - Màn hình dẫn đường cập nhật liên tục trên thiết bị (không phải thông báo bật lên mỗi lần đổi chỉ dẫn).
 - Rung 1/2/3 nhịp khi còn 200/100/50 m tới chỗ rẽ (chỉnh được), nhịp ngắn hoặc dài.
 - Tuỳ chỉnh cỡ mũi tên và chữ, màu nhấn, ẩn/hiện từng dòng, giữ màn hình sáng; hình xem trước đứng yên khi chỉnh.
+- **Bản đồ trong app** (từ bản 0.8.0): tìm nơi đến, chọn một trong tối đa 3 cung đường cho xe máy hoặc ô tô rồi đi, không cần Google Maps.
+  Thiết bị hiện mũi tên, hoặc thêm ảnh bản đồ gần chỗ rẽ. App không có dữ liệu kẹt xe.
 - Tự mở khi bắt đầu chỉ đường, tự đóng khi tắt.
 - Tự kết nối lại khi thiết bị ra khỏi tầm rồi quay về.
 - Chế độ Trực tiếp có thêm: gửi thông báo của những app bạn chọn lên thiết bị, xem pin, số bước, kcal và nhịp tim trực tiếp
@@ -152,7 +154,17 @@ nhưng giữ **Tuỳ chọn nhà phát triển** bật. Nút **Huỷ ghép đôi
 Từ bản 0.6.0, app gửi thống kê sử dụng ẩn danh qua Firebase Analytics (Google): số lượt mở app, số lần chỉ đường và
 thời lượng, phiên bản app, cách kết nối, bước thiết lập đã xong, dòng máy, quốc gia. Không gửi lộ trình, vị trí chính xác, auth key,
 nội dung thông báo, số bước, nhịp tim hay ID quảng cáo.
-Tắt được trong menu ⋮ → **Cài đặt** → *Gửi thống kê sử dụng ẩn danh*.
+Tắt được trong **Cài đặt** (biểu tượng ở góc tab Chỉ đường) → **Quyền riêng tư** → *Gửi thống kê sử dụng ẩn danh*.
+
+## Vị trí và bản đồ trong app
+
+Bản đồ trong app (từ bản 0.8.0) cần quyền vị trí. Khi bạn dùng nó, Navigator gửi vùng bản đồ đang xem tới OpenFreeMap, từ khoá tìm
+kiếm kèm vị trí làm tròn khoảng 1 km tới Photon (komoot), điểm đi, điểm đến và loại xe tới Valhalla (FOSSGIS). Đây là các máy chủ công cộng dùng dữ liệu
+OpenStreetMap. Không gửi tài khoản của bạn. Nơi gần đây chỉ lưu trên máy và xoá được. Nếu chỉ dùng Google Maps thì app không cần quyền vị trí.
+
+*The in-app map (since 0.8.0) needs the location permission. While you use it, Navigator sends the map area to OpenFreeMap, search words with your
+position rounded to about 1 km to Photon (komoot), and start, destination and vehicle to Valhalla (FOSSGIS). These are public servers using OpenStreetMap data.
+Recent places stay on the phone. With Google Maps only, no location permission is needed.*
 
 ## Hỏi đáp, báo lỗi
 
