@@ -24,13 +24,17 @@ Từ bản 0.7.0, Navigator **kết nối thẳng với thiết bị, không c�
 - Thiết lập chia thành từng việc, tự làm hộ phần lớn các bước.
 
 <p>
-<img src="assets/app-home.png" width="200" alt="Màn hình Chỉ đường">
+<img src="assets/app-home.png" width="200" alt="Tab Chỉ đường">
+<img src="assets/app-map.png" width="200" alt="Chọn cung đường trên bản đồ trong app">
+<img src="assets/app-ride.png" width="200" alt="Đang chỉ đường bằng bản đồ trong app">
 <img src="assets/app-screen.png" width="200" alt="Tuỳ chỉnh màn hình trên thiết bị">
 <img src="assets/app-device.png" width="200" alt="Thiết bị: số bước, nhịp tim">
+<img src="assets/app-settings.png" width="200" alt="Trang Cài đặt">
+<img src="assets/app-key.png" width="200" alt="Hướng dẫn lấy khoá từ Mi Fitness">
 <img src="assets/app-setup.png" width="200" alt="Thiết lập theo từng việc">
 </p>
 
-*Ảnh minh hoạ, số liệu là ví dụ.*
+*Ảnh minh hoạ, số liệu là ví dụ. Bản đồ: OpenFreeMap © OpenMapTiles, dữ liệu từ [OpenStreetMap](https://www.openstreetmap.org/copyright).*
 
 ## Cài đặt
 
