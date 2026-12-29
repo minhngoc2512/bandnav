@@ -11,6 +11,8 @@ App có 30 ngôn ngữ và tự dùng ngôn ngữ của điện thoại; đổi 
 
 🌐 Trang giới thiệu: **https://minhngoc2512.github.io/bandnav/** · 💬 Nhóm Telegram: **[t.me/miband_navigator](https://t.me/miband_navigator)** · ☕ [Ủng hộ tác giả](#ủng-hộ--buy-me-a-coffee)
 
+📱 **iPhone (thử nghiệm): [tham gia trên TestFlight](https://testflight.apple.com/join/y1mHRAYb)**, xem [lưu ý và cách cài](#iphone-thử-nghiệm). *iPhone beta: [join on TestFlight](https://testflight.apple.com/join/y1mHRAYb).*
+
 ## Tính năng
 
 - Màn hình dẫn đường cập nhật liên tục trên thiết bị (không phải thông báo bật lên mỗi lần đổi chỉ dẫn).
@@ -167,6 +169,25 @@ nhưng giữ **Tuỳ chọn nhà phát triển** bật. Nút **Huỷ ghép đôi
   Vẫn chưa được thì bấm **Hiện thử trên thiết bị** ở mục Chỉ đường. Trên máy Xiaomi kiểm tra **Tự khởi chạy** của
   WristNav. Ở chế độ Gadgetbridge kiểm tra thêm *Allow messages to watch apps* và Gadgetbridge là bản đã vá.
 - **Báo lỗi**: gửi kèm **Thiết bị → Nhật ký kỹ thuật** (không chứa khoá, địa chỉ hay nội dung thông báo).
+
+## iPhone (thử nghiệm)
+
+**[Tham gia trên TestFlight](https://testflight.apple.com/join/y1mHRAYb)**. Cần iOS 16 trở lên và **Xiaomi Smart Band 10**; chưa hỗ trợ Band 9 và 9 Pro.
+
+Khác với bản Android:
+- Dẫn đường bằng **bản đồ trong app**. iOS không cho app khác đọc chỉ dẫn của Google Maps, nên không hiện được chỉ đường của Google Maps.
+- Mới có tiếng Việt và tiếng Anh.
+
+Cách cài:
+1. Cài app [TestFlight](https://apps.apple.com/app/testflight/id899247664) của Apple, mở link ở trên, bấm **Chấp nhận** rồi **Cài đặt**.
+2. Thiết bị phải đã ghép với Mi Fitness trên iPhone này. Vuốt tắt hẳn Mi Fitness, rồi **tắt Bluetooth** trong phần cài đặt của Mi Fitness ở app Cài đặt.
+3. Mở WristNav, chọn thiết bị, rồi chọn thư mục **Trên iPhone → Mi Fitness** để đọc khoá. WristNav tự kết nối và cài app lên thiết bị.
+4. Bấm **Xem thử trên thiết bị**. Khi thiết bị hiện chỉ đường, **bật lại Bluetooth** cho Mi Fitness.
+
+Báo lỗi trong app: **Cài đặt → Gửi góp ý**.
+
+*The iPhone beta needs iOS 16+ and a Smart Band 10 (Band 9 and 9 Pro are not supported yet). It navigates with the in-app map: iOS does not let apps read
+Google Maps' directions. Before setting up, close Mi Fitness and turn off its Bluetooth permission; turn it back on once the band shows directions.*
 
 ## Thống kê sử dụng
 

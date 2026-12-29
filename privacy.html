@@ -27,8 +27,8 @@
 <p class="top"><a href="./">← WristNav</a></p>
 <h1 id="vi">Chính sách riêng tư của WristNav</h1>
 <p><a href="#bandnav-privacy-policy">English below</a></p>
-<p>Có hiệu lực từ: 28/12/2026. Áp dụng cho app Android <code>vn.bandnav.companion</code> ("WristNav", trước đây tên là BandNav) trên Google Play và bản tải từ GitHub, do
-Ngoc Labs phát hành.</p>
+<p>Có hiệu lực từ: 29/12/2026. Áp dụng cho app Android <code>vn.bandnav.companion</code> ("WristNav", trước đây tên là BandNav) trên Google Play và bản tải từ GitHub, do
+Ngoc Labs phát hành. Bản iPhone có <a href="#iphone">mục riêng</a>.</p>
 <p><strong>Tóm tắt:</strong> WristNav đọc chỉ dẫn từ thông báo của Google Maps trên điện thoại và đưa lên thiết bị đeo của bạn. Tuyến đường, tên
 đường và nội dung thông báo không được gửi lên máy chủ của chúng tôi hay của bên thứ ba để làm thống kê. Chúng tôi không bán dữ
 liệu và không hiện quảng cáo.</p>
@@ -150,6 +150,32 @@ liệu và không hiện quảng cáo.</p>
   phần cấp quyền thiết bị trong cài đặt của Huawei Health. Sau đó WristNav không gửi gì tới đồng hồ nữa.</li>
 <li><strong>Nếu bạn từ chối,</strong> các phần khác của WristNav và Google Maps vẫn dùng bình thường.</li>
 </ul>
+<h2 id="iphone">Bản iPhone (thử nghiệm)</h2>
+<p>Mục này áp dụng cho WristNav trên iPhone (<code>com.brand.nav.bright.app</code>), phát hành qua TestFlight. Các mục Trẻ em và Thay đổi và liên hệ cũng áp
+dụng cho bản này; các mục khác nói về bản Android.</p>
+<ul>
+<li><strong>Không đọc thông báo.</strong> Bản iPhone không đọc thông báo của Google Maps hay của app khác. Chỉ dẫn đến từ bản đồ trong app.</li>
+<li><strong>Vị trí:</strong> chỉ dùng cho bản đồ và dẫn đường, kể cả khi khoá màn hình trong lúc đang dẫn đường. Không dẫn đường thì app không dùng vị trí ở
+  chế độ nền. Tắt được trong Cài đặt của iPhone.</li>
+<li><strong>Máy chủ bản đồ:</strong> OpenFreeMap nhận vùng bản đồ đang xem hoặc tải về; Photon (komoot) nhận từ khoá bạn gõ và vị trí làm tròn khoảng 1 km; Valhalla
+  (FOSSGIS) nhận điểm đi, điểm đến và loại xe. Khi bạn mở một link Google Maps rút gọn trong app, link đó được gửi tới Google để biết nó dẫn tới đâu.
+  Các máy chủ này thấy địa chỉ IP của bạn. Chúng tôi không nhận vị trí hay tuyến đường của bạn.</li>
+<li><strong>Lưu trên iPhone:</strong> 10 địa điểm gần nhất, địa điểm yêu thích, vùng bản đồ ngoại tuyến, tên và mã Bluetooth của thiết bị đeo, cài đặt. Khoá xác thực
+  nằm trong Keychain của iPhone này. Pin và số đo sức khoẻ từ thiết bị chỉ để hiện trên màn hình, không được lưu lại hay gửi đi.</li>
+<li><strong>Thư mục của Mi Fitness:</strong> nếu bạn chọn thư mục này để lấy khoá, WristNav đọc danh sách thiết bị trong đó ngay trên iPhone, giữ khoá và ghi nhớ quyền
+  mở thư mục để đọc lại khi cần. Không file nào được gửi đi.</li>
+<li><strong>Thống kê sử dụng (Google Firebase Analytics):</strong> các bước thiết lập, kết quả kết nối, bắt đầu và kết thúc dẫn đường, số phút dẫn đường. Firebase cũng tự ghi mã
+  nhận dạng của bản cài app, loại máy, phiên bản iOS và khu vực gần đúng. Không có khoá, vị trí, tên đường hay số đo sức khoẻ. Thống kê bật sẵn; tắt trong
+  <strong>Cài đặt → Gửi thống kê sử dụng ẩn danh</strong>.</li>
+<li><strong>Góp ý (Cloudflare và Telegram):</strong> chỉ khi bạn bấm <strong>Gửi</strong> trong <strong>Cài đặt → Gửi góp ý</strong>. App gửi nội dung bạn viết, cách liên hệ nếu
+  bạn ghi, phiên bản app, loại máy, phiên bản iOS, loại thiết bị đeo và cách kết nối. Nhật ký kỹ thuật <strong>chỉ được gửi nếu bạn bật</strong> Đính kèm nhật ký
+  kỹ thuật; khoá xác thực và địa chỉ Bluetooth được lọc bỏ, và bạn xem được trước khi gửi. Góp ý đi qua trạm chuyển của chúng tôi trên Cloudflare, nơi không lưu
+  lại nội dung và chỉ dùng địa chỉ IP để chặn gửi quá nhiều, rồi tới một nhóm Telegram riêng của chúng tôi. Chúng tôi xoá góp ý khi không còn cần hoặc khi bạn yêu cầu.</li>
+<li><strong>TestFlight (Apple):</strong> khi bạn thử app qua TestFlight, Apple có thể chia sẻ với chúng tôi báo cáo lỗi, thông tin máy, số lần dùng và góp ý bạn gửi qua
+  TestFlight, theo chính sách của Apple.</li>
+<li><strong>Xoá dữ liệu:</strong> xoá khoá bằng <strong>Xoá khoá</strong> ở tab <strong>Thiết bị</strong> <em>trước khi</em> gỡ app, vì iOS có thể giữ lại Keychain sau khi gỡ. Gỡ app
+  sẽ xoá các dữ liệu còn lại trên iPhone. Để xoá thống kê hay góp ý đã gửi, hãy viết email cho chúng tôi như ở dưới.</li>
+</ul>
 <h2>Xoá dữ liệu</h2>
 <p>Gỡ WristNav hoặc xoá dữ liệu app trong cài đặt Android sẽ xoá mọi dữ liệu WristNav lưu trên điện thoại. App WristNav trên thiết bị
 đeo chỉ giữ chỉ dẫn đang hiện; gỡ nó để xoá hết. Để hỏi hoặc yêu cầu xoá dữ liệu thống kê, hãy gửi email cho chúng tôi kèm thời
@@ -161,8 +187,8 @@ gian bạn dùng app; để xoá một góp ý, hãy cho biết nội dung và l
 <p>Liên hệ: Ngoc Labs, minhngoc2512@yahoo.com</p>
 <hr />
 <h1 id="bandnav-privacy-policy">WristNav privacy policy</h1>
-<p>Effective: 28 December 2026. Applies to the Android app <code>vn.bandnav.companion</code> ("WristNav", formerly BandNav) on Google Play and as downloaded from
-GitHub, published by Ngoc Labs.</p>
+<p>Effective: 29 December 2026. Applies to the Android app <code>vn.bandnav.companion</code> ("WristNav", formerly BandNav) on Google Play and as downloaded from
+GitHub, published by Ngoc Labs. The iPhone version has <a href="#iphone-en">its own section</a>.</p>
 <p><strong>In short:</strong> WristNav reads directions from the Google Maps notification on your phone and shows them on your wearable. Your route,
 street names and notification contents are not sent to our servers or to third parties for statistics. We do not sell data and show
 no advertising.</p>
@@ -287,6 +313,33 @@ app, after you agree on Huawei's permission screen.</p>
 <li><strong>Withdrawing access.</strong> In WristNav: <strong>Device → Stop using this watch</strong>, which deletes the stored watch information. To turn off the
   permission, open the device access section in Huawei Health's settings. WristNav then sends nothing more to the watch.</li>
 <li><strong>If you refuse,</strong> the rest of WristNav and Google Maps keep working.</li>
+</ul>
+<h2 id="iphone-en">iPhone version (beta)</h2>
+<p>This section applies to WristNav on iPhone (<code>com.brand.nav.bright.app</code>), distributed through TestFlight. The sections Children and Changes and contact
+apply to it too; the other sections describe the Android app.</p>
+<ul>
+<li><strong>No notifications are read.</strong> The iPhone version does not read notifications of Google Maps or any other app. Directions come from the in-app map.</li>
+<li><strong>Location:</strong> used only for the map and for navigating, including while the screen is locked during navigation. When not navigating, the app does not
+  use your location in the background. You can turn it off in the iPhone's Settings.</li>
+<li><strong>Map servers:</strong> OpenFreeMap receives the map area you view or download; Photon (komoot) receives the words you type and your position rounded to
+  about 1 km; Valhalla (FOSSGIS) receives start, destination and vehicle. When you open a shortened Google Maps link in the app, that link is sent to Google
+  to find out where it leads. These servers see your IP address. We do not receive your location or routes.</li>
+<li><strong>Stored on the iPhone:</strong> your 10 most recent places, favourite places, offline map areas, the band's name and Bluetooth identifier, and settings. The
+  auth key is in this iPhone's Keychain. The band's battery level and health figures are only shown on screen, never stored or sent.</li>
+<li><strong>The Mi Fitness folder:</strong> if you choose this folder to get the key, WristNav reads the device list in it on the iPhone, keeps the key, and remembers the
+  permission to open the folder so it can read it again when needed. No file is sent anywhere.</li>
+<li><strong>Usage statistics (Google Firebase Analytics):</strong> setup steps, connection results, start and end of navigation and its length in minutes. Firebase also
+  records an identifier of the app installation, the phone model, the iOS version and an approximate region. No key, location, street names or health figures.
+  Statistics are on by default; turn them off under <strong>Settings → Send anonymous usage statistics</strong>.</li>
+<li><strong>Feedback (Cloudflare and Telegram):</strong> only when you tap <strong>Send</strong> under <strong>Settings → Send feedback</strong>. The app sends what you write, how to reach
+  you if you fill that in, the app version, phone model, iOS version, type of band and connection. The technical log is sent <strong>only if you turn on</strong> Attach the
+  technical log; the auth key and Bluetooth addresses are filtered out, and you can read it before sending. Feedback passes through our relay on Cloudflare, which
+  does not store the contents and uses your IP address only to stop too many messages, to a private Telegram group of ours. We delete feedback when it is no longer
+  needed or when you ask.</li>
+<li><strong>TestFlight (Apple):</strong> when you test the app through TestFlight, Apple may share crash reports, device information, usage counts and feedback you send
+  through TestFlight with us, under Apple's own policy.</li>
+<li><strong>Deleting data:</strong> delete the key with <strong>Delete key</strong> on the <strong>Device</strong> tab <em>before</em> removing the app, because iOS may keep the Keychain after
+  an app is removed. Removing the app deletes its other data on the iPhone. To have statistics or feedback deleted, email us as described below.</li>
 </ul>
 <h2>Deleting data</h2>
 <p>Uninstalling WristNav or clearing its data in Android's settings deletes everything WristNav stored on the phone. The WristNav app on

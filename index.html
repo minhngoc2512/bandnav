@@ -112,6 +112,9 @@
   .req { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
   .req span { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; color: var(--muted); }
 
+  .ios { margin-top: 56px; padding-top: 44px; border-top: 1px solid var(--line); scroll-margin-top: 60px; }
+  .ios .cta { margin: 0 0 26px; }
+
   details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin-bottom: 10px; }
   details summary { cursor: pointer; font-weight: 650; }
   details p { color: var(--muted); margin: 10px 0 0; font-size: 15px; }
@@ -208,11 +211,12 @@
       <p class="lead en">WristNav puts Google Maps turn-by-turn directions on the <b>Xiaomi Smart Band 10</b>: arrow, distance to the turn, street name, time left and arrival time. The band vibrates before every turn, so your phone stays in your pocket.</p>
       <div class="cta">
         <a class="btn primary" id="dlBtn" href="https://github.com/minhngoc2512/bandnav/releases/latest">⬇ <span class="vi">Tải WristNav</span><span class="en">Download WristNav</span> <span id="ver"></span></a>
+        <a class="btn" href="#iphone"><span class="vi">iPhone (thử nghiệm)</span><span class="en">iPhone (beta)</span></a>
         <a class="btn" href="https://github.com/minhngoc2512/bandnav#cài-đặt"><span class="vi">Hướng dẫn cài đặt</span><span class="en">Setup guide</span></a>
         <a class="btn" href="https://t.me/miband_navigator" target="_blank" rel="noopener">💬 <span class="vi">Nhóm Telegram</span><span class="en">Telegram group</span></a>
       </div>
-      <div class="small vi">Android 8 trở lên · Google Maps · Dùng cùng Mi Fitness được từ bản 0.8.7 · Trước đây tên là BandNav</div>
-      <div class="small en">Android 8+ · Google Maps · Works alongside Mi Fitness since 0.8.7 · Formerly BandNav</div>
+      <div class="small vi">Android 8 trở lên · Google Maps · Dùng cùng Mi Fitness được từ bản 0.8.7 · Trước đây tên là BandNav<br>Bản iPhone đang thử nghiệm: iOS 16 trở lên, dẫn đường bằng bản đồ trong app, không đọc Google Maps</div>
+      <div class="small en">Android 8+ · Google Maps · Works alongside Mi Fitness since 0.8.7 · Formerly BandNav<br>iPhone beta: iOS 16+, navigates with the in-app map and does not read Google Maps</div>
     </div>
     <div class="band-col">
       <div class="band" aria-label="WristNav on the band">
@@ -298,7 +302,7 @@
 
 <section id="install">
   <div class="wrap">
-    <h2 class="vi">Cài đặt</h2><h2 class="en">Install</h2>
+    <h2 class="vi">Cài đặt trên Android</h2><h2 class="en">Install on Android</h2>
     <div class="req">
       <span>Android 8+</span><span>Xiaomi Smart Band 10</span><span>Google Maps</span>
       <span class="vi">Thiết bị đã ghép với Mi Fitness trên điện thoại này</span><span class="en">Band paired with Mi Fitness on this phone</span>
@@ -334,6 +338,33 @@
         <span class="en">The band shows the navigation screen. Set Google Maps' language to English (US) for the best recognition.</span></div></li>
     </ol>
     <p class="small" style="margin-top:18px"><span class="vi">Hướng dẫn chi tiết và khắc phục sự cố:</span><span class="en">Full guide and troubleshooting (Vietnamese):</span> <a href="https://github.com/minhngoc2512/bandnav#cài-đặt">README</a></p>
+    <div class="ios" id="iphone">
+      <h2 class="vi">Bản iPhone (thử nghiệm)</h2><h2 class="en">iPhone beta</h2>
+      <p class="sub vi">Bản iPhone dẫn đường bằng <b>bản đồ trong app</b>. iOS không cho app khác đọc chỉ dẫn của Google Maps, nên bản này không hiện được chỉ đường của Google Maps.</p>
+      <p class="sub en">On iPhone, WristNav navigates with its <b>in-app map</b>. iOS does not let other apps read Google Maps' directions, so this version cannot show them.</p>
+      <div class="req">
+        <span class="vi">iOS 16 trở lên</span><span class="en">iOS 16+</span><span>Xiaomi Smart Band 10</span>
+        <span class="vi">Chưa hỗ trợ Band 9 và 9 Pro</span><span class="en">Band 9 and 9 Pro not supported yet</span>
+        <span class="vi">Tiếng Việt, tiếng Anh</span><span class="en">English, Vietnamese</span>
+      </div>
+      <div class="cta"><a class="btn primary" href="https://testflight.apple.com/join/y1mHRAYb" target="_blank" rel="noopener"><span class="vi">Tham gia trên TestFlight</span><span class="en">Join the beta on TestFlight</span></a></div>
+      <ol class="steps">
+        <li class="plain"><div><b class="vi">Cài TestFlight rồi mở link</b><b class="en">Install TestFlight, then open the link</b>
+          <span class="vi">Trên iPhone, cài app <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight</a> của Apple, mở link ở nút trên, bấm Chấp nhận rồi Cài đặt.</span>
+          <span class="en">On the iPhone, get Apple's <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight</a> app, open the link above, then tap Accept and Install.</span></div></li>
+        <li class="plain"><div><b class="vi">Tắt quyền Bluetooth của Mi Fitness</b><b class="en">Turn off Bluetooth for Mi Fitness</b>
+          <span class="vi">Thiết bị phải đã ghép với Mi Fitness trên iPhone này. Vuốt tắt hẳn Mi Fitness, rồi tắt mục Bluetooth trong phần cài đặt của Mi Fitness ở app Cài đặt.</span>
+          <span class="en">The band must already be paired with Mi Fitness on this iPhone. Swipe Mi Fitness away, then turn off Bluetooth on its page in the Settings app.</span></div></li>
+        <li class="plain"><div><b class="vi">Lấy khoá và cài app lên thiết bị</b><b class="en">Get the key and install the band app</b>
+          <span class="vi">Mở WristNav, chọn thiết bị, rồi chọn thư mục Trên iPhone → Mi Fitness để đọc khoá. WristNav tự kết nối và cài app lên thiết bị; khoá chỉ lưu trên iPhone.</span>
+          <span class="en">Open WristNav, choose your band, then pick the folder On My iPhone → Mi Fitness to read the key. WristNav connects and installs the band app; the key stays on the iPhone.</span></div></li>
+        <li class="plain"><div><b class="vi">Bật lại Bluetooth cho Mi Fitness</b><b class="en">Turn Bluetooth back on for Mi Fitness</b>
+          <span class="vi">Bấm Xem thử trên thiết bị. Khi thiết bị hiện chỉ đường, bật lại Bluetooth cho Mi Fitness để đồng bộ dữ liệu sức khoẻ.</span>
+          <span class="en">Try the preview on the band. Once directions show up, turn Bluetooth back on for Mi Fitness so it can sync your health data.</span></div></li>
+      </ol>
+      <p class="small vi" style="margin-top:18px">Đây là bản thử nghiệm nên có thể còn lỗi. Báo lỗi trong app: Cài đặt → Gửi góp ý.</p>
+      <p class="small en" style="margin-top:18px">This is a beta, so expect some bugs. Report them in the app: Settings → Send feedback.</p>
+    </div>
   </div>
 </section>
 
@@ -386,8 +417,8 @@
 <footer>
   <div class="wrap">
     <div>© 2026 Minh Ngoc · WristNav <span class="vi">miễn phí</span><span class="en">is free</span> · <a href="https://github.com/minhngoc2512/bandnav">GitHub</a></div>
-    <div class="vi">Gadgetbridge đã vá: AGPL-3.0, <a href="https://github.com/minhngoc2512/bandnav/tree/main/gb-patch">mã nguồn bản vá</a>. Không liên kết với Xiaomi, Google hay Gadgetbridge.</div>
-    <div class="en">Patched Gadgetbridge: AGPL-3.0, <a href="https://github.com/minhngoc2512/bandnav/tree/main/gb-patch">patch source</a>. Not affiliated with Xiaomi, Google or Gadgetbridge.</div>
+    <div class="vi">Gadgetbridge đã vá: AGPL-3.0, <a href="https://github.com/minhngoc2512/bandnav/tree/main/gb-patch">mã nguồn bản vá</a>. Không liên kết với Xiaomi, Google, Apple hay Gadgetbridge. <a href="privacy.html">Chính sách riêng tư</a></div>
+    <div class="en">Patched Gadgetbridge: AGPL-3.0, <a href="https://github.com/minhngoc2512/bandnav/tree/main/gb-patch">patch source</a>. Not affiliated with Xiaomi, Google, Apple or Gadgetbridge. <a href="privacy.html#bandnav-privacy-policy">Privacy policy</a></div>
   </div>
 </footer>
 
