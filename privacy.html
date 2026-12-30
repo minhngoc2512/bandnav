@@ -27,7 +27,7 @@
 <p class="top"><a href="./">← WristNav</a></p>
 <h1 id="vi">Chính sách riêng tư của WristNav</h1>
 <p><a href="#bandnav-privacy-policy">English below</a></p>
-<p>Có hiệu lực từ: 29/12/2026. Áp dụng cho app Android <code>vn.bandnav.companion</code> ("WristNav", trước đây tên là BandNav) trên Google Play và bản tải từ GitHub, do
+<p>Có hiệu lực từ: 30/12/2026. Áp dụng cho app Android <code>vn.bandnav.companion</code> ("WristNav", trước đây tên là BandNav) trên Google Play và bản tải từ GitHub, do
 Ngoc Labs phát hành. Bản iPhone có <a href="#iphone">mục riêng</a>.</p>
 <p><strong>Tóm tắt:</strong> WristNav đọc chỉ dẫn từ thông báo của Google Maps trên điện thoại và đưa lên thiết bị đeo của bạn. Tuyến đường, tên
 đường và nội dung thông báo không được gửi lên máy chủ của chúng tôi hay của bên thứ ba để làm thống kê. Chúng tôi không bán dữ
@@ -111,9 +111,8 @@ liệu và không hiện quảng cáo.</p>
 - <strong>Thống kê</strong> chỉ ghi việc bắt đầu, kết thúc dẫn đường và nguồn chỉ dẫn (Google Maps hay bản đồ trong app), không có vị trí.
 - <strong>Tắt quyền vị trí</strong> trong cài đặt Android bất cứ lúc nào. Dẫn đường bằng Google Maps vẫn dùng bình thường.</p>
 <h2>Đồng hồ Huawei</h2>
-<p><em>Tính năng này chưa phát hành. Mục này có hiệu lực khi tính năng có trong app.</em></p>
-<p>Mục này chỉ áp dụng nếu bạn chọn dùng đồng hồ Huawei. WristNav kết nối qua Huawei Wear Engine và app Huawei Health, sau khi bạn
-đồng ý trên màn hình cấp quyền của Huawei.</p>
+<p>Mục này áp dụng cho các bản WristNav có hỗ trợ đồng hồ Huawei, khi bạn chọn dùng đồng hồ đó, và cho app WristNav trên đồng hồ
+(<code>vn.bandnav.watch</code>). WristNav kết nối qua Huawei Wear Engine và app Huawei Health, sau khi bạn đồng ý trên màn hình cấp quyền của Huawei.</p>
 <table>
 <thead>
 <tr>
@@ -125,29 +124,34 @@ liệu và không hiện quảng cáo.</p>
 <tbody>
 <tr>
 <td>Thông tin thiết bị (<code>DEVICE_MANAGER</code>)</td>
-<td>Danh sách đồng hồ đã ghép: tên, mã thiết bị, trạng thái kết nối, pin</td>
-<td>Để bạn chọn đồng hồ và biết nó có sẵn sàng không</td>
+<td>Danh sách đồng hồ đã ghép: tên, trạng thái kết nối, có nhận được tin hay không</td>
+<td>Để tìm đồng hồ và biết nó có sẵn sàng không</td>
 </tr>
 <tr>
 <td>Thông tin thiết bị (<code>DEVICE_MANAGER</code>)</td>
-<td>Tin gửi tới app WristNav trên đồng hồ: hướng rẽ, khoảng cách, tên đường, thời gian, giờ đến, cài đặt hiển thị</td>
-<td>Hiện chỉ dẫn trên đồng hồ</td>
+<td>Tin gửi tới app WristNav trên đồng hồ: hướng rẽ, khoảng cách, tên đường, thời gian, giờ đến, lệnh rung</td>
+<td>Hiện chỉ dẫn trên đồng hồ và rung trước chỗ rẽ</td>
 </tr>
 <tr>
 <td>Thông tin thiết bị (<code>DEVICE_MANAGER</code>)</td>
-<td>Tin nhận từ app trên đồng hồ: phiên bản app, cỡ màn hình</td>
-<td>Gửi đúng định dạng</td>
+<td>Khi bạn đi bằng bản đồ trong app và bật bản đồ trên đồng hồ: ảnh bản đồ quanh chỗ bạn đang đi, vị trí và hướng của bạn trên ảnh đó</td>
+<td>Hiện bản đồ trên đồng hồ</td>
+</tr>
+<tr>
+<td>Thông tin thiết bị (<code>DEVICE_MANAGER</code>)</td>
+<td>Tin nhận từ app trên đồng hồ: cỡ và hình dạng màn hình, app vừa được mở</td>
+<td>Vẽ bản đồ vừa màn hình</td>
 </tr>
 </tbody>
 </table>
 <ul>
 <li><strong>Không đọc dữ liệu sức khoẻ.</strong> WristNav không xin quyền và không đọc nhịp tim, giấc ngủ, vận động hay cảm biến của đồng hồ Huawei.</li>
-<li><strong>Đường đi của dữ liệu.</strong> Chỉ dẫn đi từ điện thoại, qua Huawei Health, tới đồng hồ. Chúng tôi không có máy chủ nhận dữ liệu này.
+<li><strong>Đường đi của dữ liệu.</strong> Chỉ dẫn và ảnh bản đồ đi từ điện thoại, qua Huawei Health, tới đồng hồ. Chúng tôi không có máy chủ nhận dữ liệu này.
   Cách Huawei xử lý dữ liệu trong Huawei Health và Wear Engine theo chính sách riêng tư của Huawei.</li>
-<li><strong>Lưu trữ.</strong> Điện thoại lưu tên, mã của đồng hồ đã chọn và chỉ dẫn gần nhất. App trên đồng hồ chỉ giữ chỉ dẫn đang hiện, không lưu
-  lịch sử.</li>
-<li><strong>Thu hồi quyền.</strong> Trong WristNav: <strong>Thiết bị → Ngừng dùng đồng hồ này</strong>, việc này xoá thông tin đồng hồ đã lưu. Để tắt quyền, vào
-  phần cấp quyền thiết bị trong cài đặt của Huawei Health. Sau đó WristNav không gửi gì tới đồng hồ nữa.</li>
+<li><strong>Lưu trữ.</strong> Điện thoại lưu tên và cỡ màn hình của đồng hồ, cùng chỉ dẫn và ảnh bản đồ gần nhất đã gửi. App trên đồng hồ giữ chỉ dẫn đang hiện và vài ảnh bản đồ
+  gần nhất; ảnh được xoá khi kết thúc chỉ đường hoặc đóng app, và nếu app bị tắt đột ngột thì ở lần mở sau. Không lưu lịch sử.</li>
+<li><strong>Ngừng dùng và thu hồi quyền.</strong> Trong WristNav, chọn cách kết nối khác ở <strong>Thiết bị → Cách kết nối</strong>: WristNav không gửi gì tới đồng hồ nữa. Để tắt
+  quyền, vào phần cấp quyền thiết bị trong cài đặt của Huawei Health. Xoá dữ liệu WristNav trên điện thoại thì tên đồng hồ đã lưu cũng bị xoá.</li>
 <li><strong>Nếu bạn từ chối,</strong> các phần khác của WristNav và Google Maps vẫn dùng bình thường.</li>
 </ul>
 <h2 id="iphone">Bản iPhone (thử nghiệm)</h2>
@@ -187,7 +191,7 @@ gian bạn dùng app; để xoá một góp ý, hãy cho biết nội dung và l
 <p>Liên hệ: Ngoc Labs, minhngoc2512@yahoo.com</p>
 <hr />
 <h1 id="bandnav-privacy-policy">WristNav privacy policy</h1>
-<p>Effective: 29 December 2026. Applies to the Android app <code>vn.bandnav.companion</code> ("WristNav", formerly BandNav) on Google Play and as downloaded from
+<p>Effective: 30 December 2026. Applies to the Android app <code>vn.bandnav.companion</code> ("WristNav", formerly BandNav) on Google Play and as downloaded from
 GitHub, published by Ngoc Labs. The iPhone version has <a href="#iphone-en">its own section</a>.</p>
 <p><strong>In short:</strong> WristNav reads directions from the Google Maps notification on your phone and shows them on your wearable. Your route,
 street names and notification contents are not sent to our servers or to third parties for statistics. We do not sell data and show
@@ -275,9 +279,8 @@ to the band.</p>
 - <strong>Statistics</strong> record only the start and end of navigation and its source (Google Maps or the in-app map), never a location.
 - <strong>Turn off location access</strong> in Android's settings at any time. Navigating with Google Maps keeps working.</p>
 <h2>Huawei watches</h2>
-<p><em>This feature has not been released. This section takes effect once the feature is in the app.</em></p>
-<p>This section applies only if you choose to use a Huawei watch. WristNav connects through Huawei Wear Engine and the Huawei Health
-app, after you agree on Huawei's permission screen.</p>
+<p>This section applies to versions of WristNav that support Huawei watches, if you choose to use such a watch, and to the WristNav app on the watch
+(<code>vn.bandnav.watch</code>). WristNav connects through Huawei Wear Engine and the Huawei Health app, after you agree on Huawei's permission screen.</p>
 <table>
 <thead>
 <tr>
@@ -289,29 +292,34 @@ app, after you agree on Huawei's permission screen.</p>
 <tbody>
 <tr>
 <td>Device information (<code>DEVICE_MANAGER</code>)</td>
-<td>List of paired watches: name, device identifier, connection state, battery</td>
-<td>Let you choose a watch and see whether it is ready</td>
+<td>List of paired watches: name, connection state, whether they can receive messages</td>
+<td>Find the watch and see whether it is ready</td>
 </tr>
 <tr>
 <td>Device information (<code>DEVICE_MANAGER</code>)</td>
-<td>Messages to the WristNav app on the watch: turn, distance, street name, travel time, arrival time, display settings</td>
-<td>Show directions on the watch</td>
+<td>Messages to the WristNav app on the watch: turn, distance, street name, travel time, arrival time, when to vibrate</td>
+<td>Show directions on the watch and vibrate before a turn</td>
 </tr>
 <tr>
 <td>Device information (<code>DEVICE_MANAGER</code>)</td>
-<td>Messages from the watch app: app version, screen size</td>
-<td>Send the right format</td>
+<td>When you navigate with the in-app map and turn on the map on the watch: a picture of the map around you, with your position and heading on it</td>
+<td>Show the map on the watch</td>
+</tr>
+<tr>
+<td>Device information (<code>DEVICE_MANAGER</code>)</td>
+<td>Messages from the watch app: size and shape of the screen, that the app has just been opened</td>
+<td>Draw the map to fit the screen</td>
 </tr>
 </tbody>
 </table>
 <ul>
 <li><strong>No health data.</strong> WristNav neither requests access to nor reads heart rate, sleep, activity or sensor data from a Huawei watch.</li>
-<li><strong>Where the data goes.</strong> Directions go from the phone through Huawei Health to the watch. We run no server that receives them.
+<li><strong>Where the data goes.</strong> Directions and map pictures go from the phone through Huawei Health to the watch. We run no server that receives them.
   Huawei's privacy policy covers how Huawei handles data in Huawei Health and Wear Engine.</li>
-<li><strong>Storage.</strong> The phone stores the name and identifier of the chosen watch and the latest direction. The watch app keeps only the
-  direction on screen and no history.</li>
-<li><strong>Withdrawing access.</strong> In WristNav: <strong>Device → Stop using this watch</strong>, which deletes the stored watch information. To turn off the
-  permission, open the device access section in Huawei Health's settings. WristNav then sends nothing more to the watch.</li>
+<li><strong>Storage.</strong> The phone stores the name and screen size of the watch and the latest direction and map picture sent to it. The watch app keeps the direction on screen and the
+  last few map pictures; these are deleted when navigation ends or the app closes, or the next time it opens if it was cut off. No history is kept.</li>
+<li><strong>Stopping and withdrawing access.</strong> In WristNav, choose another connection under <strong>Device → Connection to the band</strong>: WristNav then sends nothing more to the watch.
+  To turn off the permission, open the device access section in Huawei Health's settings. Clearing WristNav's data on the phone also deletes the stored watch name.</li>
 <li><strong>If you refuse,</strong> the rest of WristNav and Google Maps keep working.</li>
 </ul>
 <h2 id="iphone-en">iPhone version (beta)</h2>
