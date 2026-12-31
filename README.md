@@ -4,10 +4,10 @@
 
 WristNav hiện chỉ dẫn rẽ từng bước của Google Maps lên **Xiaomi Smart Band 10** thành một màn hình dẫn đường cố định:
 mũi tên, khoảng cách tới chỗ rẽ, tên đường, thời gian/quãng đường còn lại, giờ đến. Thiết bị rung trước mỗi chỗ rẽ.
-Từ bản 0.8.7, WristNav (trước đây tên là **BandNav**) **đi qua Mi Fitness được**: Mi Fitness vẫn giữ thiết bị như thường. Vẫn có thể kết nối trực tiếp, không cần Gadgetbridge.
+Từ bản 0.8.7, WristNav (trước đây tên là **BandNav**) **đi qua Mi Fitness**: Mi Fitness vẫn giữ thiết bị như thường. Không cần Gadgetbridge.
 App có 30 ngôn ngữ và tự dùng ngôn ngữ của điện thoại; đổi được trong Cài đặt → Ngôn ngữ.
 
-*Google Maps turn-by-turn directions on the Xiaomi Smart Band 10. WristNav (formerly BandNav) works through Mi Fitness since 0.8.7, or connects to the band directly; Gadgetbridge is optional. The app speaks 30 languages and follows the phone's language.*
+*Google Maps turn-by-turn directions on the Xiaomi Smart Band 10. WristNav (formerly BandNav) works through Mi Fitness since 0.8.7; Gadgetbridge is not needed. The app speaks 30 languages and follows the phone's language.*
 
 🌐 Trang giới thiệu: **https://minhngoc2512.github.io/bandnav/** · 💬 Nhóm Telegram: **[t.me/miband_navigator](https://t.me/miband_navigator)** · ☕ [Ủng hộ tác giả](#ủng-hộ--buy-me-a-coffee)
 
@@ -22,9 +22,8 @@ App có 30 ngôn ngữ và tự dùng ngôn ngữ của điện thoại; đổi 
   Thiết bị hiện mũi tên, hoặc thêm ảnh bản đồ gần chỗ rẽ. App không có dữ liệu kẹt xe.
 - Tự mở khi bắt đầu chỉ đường, tự đóng khi tắt.
 - Tự kết nối lại khi thiết bị ra khỏi tầm rồi quay về.
-- **Hai cách kết nối**: qua Mi Fitness (Mi Fitness vẫn chạy bình thường) hoặc trực tiếp.
-- Chế độ Trực tiếp có thêm: gửi thông báo của những app bạn chọn lên thiết bị, xem pin, số bước, kcal và nhịp tim trực tiếp
-  (hai phần thông báo và số đo mặc định tắt; số đo không được lưu).
+- **Đi cùng Mi Fitness**: Mi Fitness vẫn chạy bình thường. Từ bản 0.8.9 app không còn cho chọn kết nối trực tiếp hay Gadgetbridge;
+  ai đang dùng hai cách đó vẫn dùng tiếp được.
 - Thiết lập chia thành từng việc, tự làm hộ phần lớn các bước.
 
 <p>
@@ -46,18 +45,7 @@ App có 30 ngôn ngữ và tự dùng ngôn ngữ của điện thoại; đổi 
 1. Tải **WristNav** ở trang [Releases](https://github.com/minhngoc2512/bandnav/releases) (`WristNav-x.y.z.apk`) và cài.
    Không cần tắt Play Protect: Chrome báo "Tệp có thể gây hại" → **Vẫn tải xuống**; Play Protect báo "Nên quét ứng dụng"
    → **Chi tiết khác → Cài đặt mà không quét** (hoặc Quét ứng dụng).
-2. Mở WristNav và làm lần lượt từng việc. Máy có Mi Fitness thì app chọn sẵn cách [đi qua Mi Fitness](#đi-qua-mi-fitness).
-   Các việc dưới đây là của cách **kết nối trực tiếp**:
-   1. **Chọn thiết bị** trong danh sách đã ghép đôi Bluetooth.
-   2. **Lấy khoá xác thực** (auth key), một trong ba cách:
-      - **Để WristNav tự tìm**: cần [thiết lập tự động](#thiết-lập-tự-động-không-cần-shizuku). Nên dùng trên máy Xiaomi.
-      - **Lấy từ file log Mi Fitness**: không cần gỡ lỗi hay máy tính, xem [bên dưới](#lấy-khoá-từ-file-log-mi-fitness).
-      - **Tôi đã có khoá**: dán 32 ký tự.
-   3. **Kết nối và cài app lên thiết bị**: [tắt hẳn Mi Fitness](#tắt-hẳn-mi-fitness), kể cả chạy nền, vì nó giữ kết nối của thiết bị, rồi WristNav tự kết nối và cài app
-      "Chỉ đường" lên thiết bị. Trên **máy Xiaomi, Redmi, POCO** còn **bắt buộc** gỡ dịch vụ
-      [Xiaomi Interconnectivity](#máy-xiaomi-redmi-poco-gỡ-xiaomi-interconnectivity) (cần bật gỡ lỗi một lần).
-      Máy hãng khác không có dịch vụ này nên không cần bật gỡ lỗi (chưa thử trên máy thật, mong bạn báo kết quả).
-   4. **Cho phép chạy nền**: đọc thông báo, Tự khởi chạy (máy Xiaomi), không giới hạn pin.
+2. Mở WristNav và làm lần lượt từng việc như ở mục [Đi qua Mi Fitness](#đi-qua-mi-fitness).
 3. Bắt đầu chỉ đường trong Google Maps, thiết bị tự hiện màn hình dẫn đường.
 
 Khoá xác thực được mã hoá, chỉ lưu trên điện thoại và xoá được trong mục **Thiết bị → Khoá xác thực**. Đừng gửi khoá cho ai.
@@ -91,7 +79,7 @@ Tắt thông báo của Google Maps trong Mi Fitness, nếu không thiết bị 
 
 ### Tắt hẳn Mi Fitness
 
-Chỉ cần khi **kết nối trực tiếp**. Làm **sau khi đã lấy khoá xác thực**. Chỉ vuốt tắt app là chưa đủ: Mi Fitness tự chạy lại và giữ thiết bị.
+Chỉ cần nếu bạn đang **kết nối trực tiếp** từ trước bản 0.8.9. Làm **sau khi đã lấy khoá xác thực**. Chỉ vuốt tắt app là chưa đủ: Mi Fitness tự chạy lại và giữ thiết bị.
 
 - **Đã bật thiết lập tự động**: bấm **Tắt** ở bước *Tắt Mi Fitness* trong WristNav. Không mất dữ liệu, bật lại được ở chính bước đó.
   Từ bản 0.7.2, ai đã làm tay trước đó vẫn bấm được **Tắt hẳn Mi Fitness** ở bước này.
@@ -100,7 +88,7 @@ Chỉ cần khi **kết nối trực tiếp**. Làm **sau khi đã lấy khoá x
 
 ### Máy Xiaomi, Redmi, POCO: gỡ Xiaomi Interconnectivity
 
-Bắt buộc khi kết nối thẳng. Máy có sẵn dịch vụ Xiaomi Interconnectivity (`mi_connect_service`); nó giành kênh kết nối nên WristNav
+Cần trong lúc cài app lên thiết bị, và suốt lúc dùng nếu bạn đang kết nối trực tiếp. Máy có sẵn dịch vụ Xiaomi Interconnectivity (`mi_connect_service`); nó giành kênh kết nối nên WristNav
 vừa nối được đã bị ngắt. Máy hãng khác không có dịch vụ này.
 
 1. Ghép đôi [thiết lập tự động](#thiết-lập-tự-động-không-cần-shizuku), nhớ bật **Gỡ lỗi USB (Cài đặt bảo mật)**.
@@ -116,14 +104,12 @@ Cần biết:
 
 Cập nhật lên 0.7.0 thì mọi thứ vẫn chạy qua Gadgetbridge như trước, không phải thiết lập lại.
 
-Muốn chuyển sang kết nối trực tiếp:
+Muốn chuyển sang đi qua Mi Fitness:
 1. Trong Gadgetbridge: ngắt thiết bị và tắt tự động kết nối lại (hoặc gỡ Gadgetbridge sau khi đã xuất dữ liệu). Chỉ một app giữ
    được thiết bị mỗi lúc.
-2. Trong WristNav: **Thiết bị → Cách kết nối với thiết bị → Trực tiếp**, rồi làm các việc còn thiếu.
-   Vẫn giữ Mi Fitness ở trạng thái tắt.
+2. Bật lại Mi Fitness nếu đã tắt. Trong WristNav: **Thiết bị → Cách kết nối → Qua Mi Fitness**, rồi làm các việc còn thiếu.
 
-Chuyển lại bất cứ lúc nào, cũng ở mục đó. Khi kết nối trực tiếp, Gadgetbridge không đồng bộ được dữ liệu vận động và giấc ngủ;
-WristNav chưa có phần lịch sử sức khoẻ.
+Từ bản 0.8.9, đã chuyển rồi thì không chọn lại Gadgetbridge được.
 
 Chế độ Gadgetbridge cần [bản Gadgetbridge đã vá](https://github.com/minhngoc2512/bandnav/releases/tag/gb-2026.11.1-bandnav)
 (WristNav tự tải), bật *Allow messages to watch apps* và *Bluetooth Intent API* trong đó.
