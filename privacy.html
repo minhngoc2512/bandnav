@@ -27,7 +27,7 @@
 <p class="top"><a href="./">← WristNav</a></p>
 <h1 id="vi">Chính sách riêng tư của WristNav</h1>
 <p><a href="#bandnav-privacy-policy">English below</a></p>
-<p>Có hiệu lực từ: 30/12/2026. Áp dụng cho app Android <code>vn.bandnav.companion</code> ("WristNav", trước đây tên là BandNav) trên Google Play và bản tải từ GitHub, do
+<p>Có hiệu lực từ: 31/12/2026. Áp dụng cho app Android <code>vn.bandnav.companion</code> ("WristNav", trước đây tên là BandNav) trên Google Play và bản tải từ GitHub, do
 Ngoc Labs phát hành. Bản iPhone có <a href="#iphone">mục riêng</a>.</p>
 <p><strong>Tóm tắt:</strong> WristNav đọc chỉ dẫn từ thông báo của Google Maps trên điện thoại và đưa lên thiết bị đeo của bạn. Tuyến đường, tên
 đường và nội dung thông báo không được gửi lên máy chủ của chúng tôi hay của bên thứ ba để làm thống kê. Chúng tôi không bán dữ
@@ -110,6 +110,21 @@ liệu và không hiện quảng cáo.</p>
   tuyến đường của bạn. Nếu đã tải dữ liệu tìm đường về máy, tuyến đường được tính ngay trên điện thoại khi không có mạng.
 - <strong>Thống kê</strong> chỉ ghi việc bắt đầu, kết thúc dẫn đường và nguồn chỉ dẫn (Google Maps hay bản đồ trong app), không có vị trí.
 - <strong>Tắt quyền vị trí</strong> trong cài đặt Android bất cứ lúc nào. Dẫn đường bằng Google Maps vẫn dùng bình thường.</p>
+<h2>Đồng hồ Amazfit</h2>
+<p>Mục này chỉ áp dụng nếu bạn chọn kết nối <strong>Amazfit</strong> trong WristNav trên điện thoại Android. Hiện chỉ bản tải từ GitHub có lựa chọn này. App WristNav trên đồng hồ hiện chỉ dẫn do
+app trên điện thoại gửi sang.</p>
+<ul>
+<li><strong>Dữ liệu được gửi tới đồng hồ:</strong> hướng rẽ, khoảng cách, tên đường, thời gian và quãng đường còn lại, giờ đến, cài đặt hiển thị và
+  rung. Khi đi bằng bản đồ trong WristNav còn có ảnh bản đồ quanh vị trí của bạn.</li>
+<li><strong>Dữ liệu nhận từ đồng hồ:</strong> mức pin, và đồng hồ còn kết nối hay không.</li>
+<li><strong>Đường đi của dữ liệu:</strong> app WristNav trên điện thoại chỉ mở dữ liệu này ở địa chỉ nội bộ của điện thoại (127.0.0.1). Phần WristNav chạy trong app
+  Zepp trên cùng điện thoại lấy từ đó rồi gửi qua Bluetooth tới đồng hồ. Phần này không gửi dữ liệu tới máy chủ nào. Khi kết nối Amazfit đang bật,
+  app khác trên cùng điện thoại về kỹ thuật cũng có thể đọc được chỉ dẫn hiện tại ở địa chỉ đó.</li>
+<li><strong>Không đọc dữ liệu sức khoẻ:</strong> app trên đồng hồ không đọc nhịp tim, giấc ngủ, vận động hay vị trí từ đồng hồ.</li>
+<li><strong>Lưu trữ:</strong> đồng hồ chỉ giữ chỉ dẫn và vài ảnh bản đồ gần nhất, rồi xoá; không lưu lịch sử đường đi.</li>
+<li><strong>Quyền trên đồng hồ:</strong> chạy nền và báo thức, chỉ để tự mở app khi bạn bắt đầu chỉ đường. Từ chối thì bạn tự mở app.</li>
+<li><strong>Dừng:</strong> chọn cách kết nối khác trong WristNav, hoặc gỡ app khỏi đồng hồ trong Zepp. Cách Zepp xử lý dữ liệu theo chính sách của Zepp.</li>
+</ul>
 <h2>Đồng hồ Huawei</h2>
 <p>Mục này áp dụng cho các bản WristNav có hỗ trợ đồng hồ Huawei, khi bạn chọn dùng đồng hồ đó, và cho app WristNav trên đồng hồ
 (<code>vn.bandnav.watch</code>). WristNav kết nối qua Huawei Wear Engine và app Huawei Health, sau khi bạn đồng ý trên màn hình cấp quyền của Huawei.</p>
@@ -191,7 +206,7 @@ gian bạn dùng app; để xoá một góp ý, hãy cho biết nội dung và l
 <p>Liên hệ: Ngoc Labs, minhngoc2512@yahoo.com</p>
 <hr />
 <h1 id="bandnav-privacy-policy">WristNav privacy policy</h1>
-<p>Effective: 30 December 2026. Applies to the Android app <code>vn.bandnav.companion</code> ("WristNav", formerly BandNav) on Google Play and as downloaded from
+<p>Effective: 31 December 2026. Applies to the Android app <code>vn.bandnav.companion</code> ("WristNav", formerly BandNav) on Google Play and as downloaded from
 GitHub, published by Ngoc Labs. The iPhone version has <a href="#iphone-en">its own section</a>.</p>
 <p><strong>In short:</strong> WristNav reads directions from the Google Maps notification on your phone and shows them on your wearable. Your route,
 street names and notification contents are not sent to our servers or to third parties for statistics. We do not sell data and show
@@ -278,6 +293,23 @@ to the band.</p>
   routes. If you have downloaded routing data, routes are worked out on the phone when there is no connection.
 - <strong>Statistics</strong> record only the start and end of navigation and its source (Google Maps or the in-app map), never a location.
 - <strong>Turn off location access</strong> in Android's settings at any time. Navigating with Google Maps keeps working.</p>
+<h2>Amazfit watches</h2>
+<p>This section applies only if you choose the <strong>Amazfit</strong> connection in WristNav on your Android phone. For now only the build
+downloaded from GitHub offers it. The WristNav app on the watch shows
+the directions that the app on the phone sends to it.</p>
+<ul>
+<li><strong>Data sent to the watch:</strong> turn, distance, street name, time and distance left, arrival time, display and vibration settings. When you
+  navigate with the map inside WristNav, also map pictures of the area around you.</li>
+<li><strong>Data received from the watch:</strong> its battery level, and whether it is connected.</li>
+<li><strong>Where the data goes:</strong> WristNav on the phone offers this data only at an address inside the phone (127.0.0.1). The part of WristNav that runs inside
+  the Zepp app on the same phone takes it from there and sends it to the watch over Bluetooth. That part sends no data to any server. While the
+  Amazfit connection is on, another app on the same phone could technically read the current direction at that address too.</li>
+<li><strong>No health data:</strong> the watch app does not read heart rate, sleep, activity or location from the watch.</li>
+<li><strong>Storage:</strong> the watch keeps only the current direction and the last few map pictures, and then deletes them; there is no route history.</li>
+<li><strong>Permissions on the watch:</strong> running in the background and alarms, only to open the app when you start navigating. If you decline, you
+  open the app yourself.</li>
+<li><strong>Stopping:</strong> choose another connection in WristNav, or remove the app from the watch in Zepp. How Zepp handles data is covered by Zepp's own policy.</li>
+</ul>
 <h2>Huawei watches</h2>
 <p>This section applies to versions of WristNav that support Huawei watches, if you choose to use such a watch, and to the WristNav app on the watch
 (<code>vn.bandnav.watch</code>). WristNav connects through Huawei Wear Engine and the Huawei Health app, after you agree on Huawei's permission screen.</p>
